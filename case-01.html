@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例 01 ·「衡鉴」供应链指标驾驶舱与 AI 赋能平台 — 李伟斌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<link rel="stylesheet" href="assets/case.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a href="index.html" class="back-link"><span class="arw">←</span> 返回主页</a>
+  <div class="brand">李伟斌 <span>/ 案例 01</span></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">CASE STUDY 01 · 精一诚科技 · 2025.04 — 至今</div>
+  <h1>「衡鉴」供应链指标驾驶舱<br>与 AI 赋能平台</h1>
+  <p class="oneline">把沉睡的 1,264 份体系文件和散落各表的经营数据，变成<b>一线用得起、敢相信、能驱动决策</b>的能力。小微没人没算力，AI 不做 demo，必须真落地、算得过账。</p>
+  <div class="meta-row">
+    <span><b>角色</b>　数字化产品经理（Owner）</span>
+    <span><b>周期</b>　2025.04 — 至今</span>
+    <span><b>团队</b>　本人 + 外包开发 1 人</span>
+    <span><b>类型</b>　从 0 到 1 · AI 原生</span>
+  </div>
+  <div class="tags">
+    <span class="tag">指标体系</span><span class="tag">BI 驾驶舱</span><span class="tag">异常预警</span>
+    <span class="tag b">RAG</span><span class="tag b">LangChain</span><span class="tag b">bge Embedding</span>
+    <span class="tag b">Milvus</span><span class="tag p">LLM 网关</span><span class="tag g">AI 落地</span>
+  </div>
+</div></header>
+
+<section class="sect"><div class="wrap">
+  <div class="metrics">
+    <div class="metric"><div class="m-num">86→63<small>天</small></div><div class="m-lab">库存周转天数</div></div>
+    <div class="metric"><div class="m-num">↓31<small>%</small></div><div class="m-lab">月度质量经损</div></div>
+    <div class="metric"><div class="m-num">1,264<small>份</small></div><div class="m-lab">体系问答覆盖文件</div></div>
+    <div class="metric"><div class="m-num">秒级</div><div class="m-lab">问答响应 · 人工兜底</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">01</span><h2>项目背景</h2><span class="en">CONTEXT</span><span class="line"></span></div>
+  <p class="lead">公司已完成体系文件电子化（见案例 02），但<b>文件能查到 ≠ 用得起来</b>：查一条条款要人工翻目录、对口径要跨表核实；经营数据散落在金蝶 K3、Excel 和各业务表，没有统一指标定义，异常永远事后才发现。</p>
+  <p class="tx">作为小微制造企业，没有专职数据团队、没有算力预算、也没有额外人手。总经理给的目标很朴素：<b>不加人也要提效，把已建成的文件和系统数据变成能驱动决策的资产，而且投入必须当年见效。</b>这正是"衡鉴"（衡量 + 明鉴）这个名字的由来。</p>
+  <div class="cols">
+    <div class="panel warn"><h3>业务痛点</h3><ul>
+      <li><b>指标口径不一</b>：库存周转率、准时交付率各部门算法不同，开会各说各话</li>
+      <li><b>异常事后发现</b>：交期延误、质量经损月底复盘才知道，错过干预窗口</li>
+      <li><b>文件用不起来</b>：1,264 份文件躺在系统里，一线查条款靠翻目录、问老员工</li>
+      <li><b>无人无算力</b>：无专职数据/AI 人员，买商业知识库 SaaS 年费高</li>
+    </ul></div>
+    <div class="panel"><h3>产品目标</h3><ul>
+      <li><b>统一指标口径</b>：定义 5 项核心指标的计算逻辑并在系统固化</li>
+      <li><b>从看数到预警</b>：驾驶舱 + 异常规则，监控→识别瓶颈→驱动迭代</li>
+      <li><b>知识资产激活</b>：体系文件 RAG 化，一线随问随答、带引用溯源</li>
+      <li><b>可信可控</b>：AI 建议先待审、人工采纳后入流程，守住准确性底线</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">02</span><h2>产品决策与关键取舍</h2><span class="en">DECISIONS</span><span class="line"></span></div>
+  <div class="decision">
+    <div class="q">Q1｜AI 问答怎么做才能让人敢用？</div>
+    <div class="a">对比过"直接用大模型自由回答"和 <span class="opt">RAG + 引用溯源 + 置信度兜底</span>。选后者：每个答案必须带原文出处，低置信度字段不硬答、转人工复核，<b>AI 输出默认"待审"，人工采纳后才进正式流程</b>。宁可少答，不可错答——质量体系场景下，一个错误答案的代价远大于多答对十个问题。</div>
+  </div>
+  <div class="decision">
+    <div class="q">Q2｜为什么不上商业知识库 SaaS，而要自建？</div>
+    <div class="a">算过账：商业 SaaS 年费约 15 万，且体系文件涉客户审核资料、不便外传。自建用开源模型 + 单机向量库，<span class="opt">刻意零算力采购</span>，投入约 12 万、回本约 5 个月，还能沉淀为可复用的内部能力。小微 AI 落地的关键不是模型多大，是账算得过来、数据留在自己手里。</div>
+  </div>
+  <div class="decision">
+    <div class="q">Q3｜先做驾驶舱还是先做 AI 问答？</div>
+    <div class="a">先做驾驶舱。因为<b>指标口径统一是一切的基础</b>——没有干净的数据和统一定义，AI 洞察就是空中楼阁。驾驶舱上线跑通指标闭环后，再把体系文件接进 RAG，让 AI 在可靠数据上做问答和洞察，顺序不能反。</div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">03</span><h2>PRD 核心片段</h2><span class="en">PRODUCT REQUIREMENTS</span><span class="line"></span></div>
+  <p class="tx">以下为真实 PRD 的关键节选（脱敏），展示从用户故事到验收标准的完整产品定义过程。</p>
+  <div class="prd">
+    <div class="prd-head"><span class="fname">PRD_衡鉴_指标驾驶舱与AI问答_v2.3.md</span><span class="badge">Owner: 李伟斌 · v2.3 · 已评审</span></div>
+    <div class="prd-body">
+      <div class="prd-sec"><h4>用户故事 · User Stories</h4>
+        <div class="story"><span class="role">作为</span>生产经理，<b>我想</b>每天上班第一眼看到计划达成率、交期异常数，<b>以便</b>优先处理当天最影响交付的问题。</div>
+        <div class="story"><span class="role">作为</span>质量工程师，<b>我想</b>直接问"IATF 16949 对来料追溯的要求是什么"并看到原文出处，<b>以便</b>不用翻 1,264 份文件也能准确答复客户审核。</div>
+        <div class="story"><span class="role">作为</span>总经理，<b>我想</b>看到库存周转和采购周期的月度趋势与异常提醒，<b>以便</b>及时压降库存资金占用。</div>
+      </div>
+      <div class="prd-sec"><h4>需求池与优先级 · Backlog</h4>
+        <table>
+          <tr><th>优先级</th><th>需求</th><th>验收标准（Given/When/Then）</th></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>五项指标口径固化</b></td><td><span class="crit">GIVEN</span> 期初库存+期末库存+出库成本 <span class="crit">WHEN</span> 月度结算 <span class="crit">THEN</span> 按统一公式输出库存周转天数，与各系统口径一致</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>异常预警规则</b></td><td><span class="crit">GIVEN</span> 交期/质量指标突破阈值 <span class="crit">WHEN</span> 规则命中 <span class="crit">THEN</span> 自动推送责任人并记录处理状态</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>RAG 引用溯源问答</b></td><td><span class="crit">GIVEN</span> 用户提问 <span class="crit">WHEN</span> 检索命中 <span class="crit">THEN</span> 返回答案+原文文件+章节定位；低置信度转人工复核</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>企微/钉钉机器人入口</b></td><td><span class="crit">GIVEN</span> 一线在 IM 中 @机器人 <span class="crit">WHEN</span> 提问 <span class="crit">THEN</span> 秒级返回带出处的答案</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>经营洞察（AI 建议）</b></td><td><span class="crit">GIVEN</span> 指标趋势异常 <span class="crit">WHEN</span> 生成洞察建议 <span class="crit">THEN</span> 状态为"待审"，人工采纳后进入正式流程</td></tr>
+        </table>
+      </div>
+      <div class="prd-sec"><h4>非功能需求 · NFR</h4>
+        <p class="tx" style="margin:0">问答响应 P95 ≤ 3 秒；AI 答案 100% 带引用溯源；幻觉兜底置信度阈值可配置；体系文件更新后知识库增量同步 ≤ 1 小时；全系统私有化部署、数据不出内网；权限按岗位 RBAC 到文件级。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">04</span><h2>技术架构与技术选型</h2><span class="en">ARCHITECTURE</span><span class="line"></span></div>
+  <p class="tx">作为技术型 PM，我主导架构选型与核心模块设计，而非只写 PRD。以下是分层架构与技术栈选型理由。</p>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>接入层 · 交互入口</div>
+      <div class="arch-chips">
+        <div class="achip">Vue3 + ECharts<small>指标驾驶舱大屏</small></div>
+        <div class="achip">企业微信 / 钉钉机器人<small>一线随问随答入口</small></div>
+        <div class="achip">RBAC + JWT<small>岗位级权限控制</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>服务层 · 业务与 AI 网关</div>
+      <div class="arch-chips">
+        <div class="achip">Java / Spring Boot<small>封装 RAG 服务 + 指标 API</small></div>
+        <div class="achip">LLM 网关<small>鉴权·限流·审计·多模型可切换</small></div>
+        <div class="achip">异常预警引擎<small>规则命中→推送责任人</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>AI 层 · RAG Pipeline</div>
+      <div class="arch-chips">
+        <div class="achip">文档切分 → bge Embedding<small>1,264 份文件向量化</small></div>
+        <div class="achip">Milvus 向量库<small>语义检索</small></div>
+        <div class="achip">bge-reranker<small>重排序提精度</small></div>
+        <div class="achip">引用溯源 + 置信度阈值<small>幻觉兜底 · 人工复核</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>数据层 · 指标与缓存</div>
+      <div class="arch-chips">
+        <div class="achip">ClickHouse<small>指标计算与趋势分析</small></div>
+        <div class="achip">Redis<small>热点问答缓存</small></div>
+        <div class="achip">金蝶 K3<small>经营与供应链数据源</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>选型理由：</b>Python + LangChain 搭 RAG pipeline（生态成熟、迭代快）；bge 中文 Embedding + reranker（中文语义效果好、开源可私有化）；Milvus 单机版（适配零算力、数据量够用）；Java Spring Boot 封装服务层（团队技术栈统一、便于对接现有系统）；ClickHouse 做指标 OLAP（聚合查询快、支撑大屏实时刷新）；Docker 单机私有化部署（小微零算力 + 数据不出内网）。这套技术 2023 年后才成立，放 2025 正当其时。</div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">05</span><h2>实施与交付</h2><span class="en">DELIVERY</span><span class="line"></span></div>
+  <div class="flow">
+    <div class="flow-step"><div class="fs-n">STEP 1</div><div class="fs-t">指标定义</div><div class="fs-d">与 6 部门对齐 5 项指标口径，输出口径字典</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 2</div><div class="fs-t">原型评审</div><div class="fs-d">Axure 驾驶舱原型 + PRD，组织业务评审</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 3</div><div class="fs-t">分批上线</div><div class="fs-d">驾驶舱先行，预警与问答试运行</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 4</div><div class="fs-t">UAT 培训</div><div class="fs-d">UAT 用例验证 + 一线培训与反馈收敛</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 5</div><div class="fs-t">迭代闭环</div><div class="fs-d">监控→识别瓶颈→驱动产品迭代</div></div>
+  </div>
+  <p class="tx" style="margin-top:20px">交付状态：<b>指标驾驶舱已上线运行</b>，异常预警与体系问答处于试运行（分批上线，未做全量验收）——如实标注，不夸大成果。</p>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">06</span><h2>成果与 ROI</h2><span class="en">OUTCOME</span><span class="line"></span></div>
+  <div class="res-grid">
+    <div class="res-item"><div class="rv">86→63 天</div><div class="rl">库存周转天数</div><div class="rc">月度滚动 12 个月口径</div></div>
+    <div class="res-item"><div class="rv">12→8.5 天</div><div class="rl">采购周期</div><div class="rc">月度滚动 12 个月口径</div></div>
+    <div class="res-item"><div class="rv">↓31%</div><div class="rl">月度质量经损</div><div class="rc">异常预警前置拦截口径</div></div>
+    <div class="res-item"><div class="rv">约 5 个月</div><div class="rl">静态回本周期</div><div class="rc">投入约 12 万，首年收益约 32 万 + 规避 SaaS 年费约 15 万</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">07</span><h2>复盘与反思</h2><span class="en">REFLECTION</span><span class="line"></span></div>
+  <div class="reflect"><ul>
+    <li><b>口径统一比算法更重要</b>：项目最大的坑不在 RAG 效果，而在早期指标口径没锁死，返工了一次。教训是先花时间对齐定义，再谈系统实现。</li>
+    <li><b>AI 可信度靠机制不靠模型</b>：引用溯源 + 置信度兜底 + 人工待审，这套机制比换更大的模型更能解决一线"不敢用"的问题。</li>
+    <li><b>如果重做</b>：会更早引入一线用户参与 UAT，把"问答是否真的省时间"做成可量化指标，而不是只看技术命中率。</li>
+  </ul></div>
+</div></section>
+
+<section class="bottom"><div class="wrap">
+  <p class="tx" style="margin-bottom:18px">看完这个案例？还有 3 个精选项目，以及我的完整履历。</p>
+  <div class="btns">
+    <a href="case-02.html" class="btn primary">下一个案例：体系文件数字化 →</a>
+    <a href="index.html" class="btn">返回主页</a>
+    <a href="mailto:382488114@qq.com" class="btn">联系我</a>
+  </div>
+</div></section>
+
+<footer>© 2026 <span class="gold">李伟斌</span> · 供应链产品经理 · 把事落地的复合型 PM</footer>
+
+</body>
+</html>

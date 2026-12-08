@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例 04 · 集团级供应链主数据治理与工程图文档智能解析平台 — 李伟斌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<link rel="stylesheet" href="assets/case.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a href="index.html" class="back-link"><span class="arw">←</span> 返回主页</a>
+  <div class="brand">李伟斌 <span>/ 案例 04</span></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">CASE STUDY 04 · 漳州矢崎汽配（集团）· 2017.06 — 2019.03</div>
+  <h1>集团级供应链主数据治理<br>与工程图文档智能解析平台</h1>
+  <p class="oneline">集团 3 个基地、中/日/英三语图纸与物料/BOM 主数据割裂。统一物料/图纸/版本三轨编码，用 OCR + 规则抽取解析多语种图纸字段、低置信度人工复核，经 API 网关打通 ERP/MES，为需求计划与 MRP 建立<b>可用的数据地基</b>。</p>
+  <div class="meta-row">
+    <span><b>角色</b>　数字化产品负责人（主导架构 + 核心模块）</span>
+    <span><b>周期</b>　2017.06 — 2019.03</span>
+    <span><b>规模</b>　集团 3 基地 · 三语</span>
+    <span><b>类型</b>　集团级主数据 · 数据底座</span>
+  </div>
+  <div class="tags">
+    <span class="tag">主数据治理 MDM</span><span class="tag">三轨编码</span><span class="tag">OCR</span>
+    <span class="tag b">Spring Cloud Netflix</span><span class="tag b">Vue2</span><span class="tag b">RabbitMQ</span>
+    <span class="tag b">ES + OpenCV</span><span class="tag g">factory_id 行级隔离</span>
+  </div>
+</div></header>
+
+<section class="sect"><div class="wrap">
+  <div class="metrics">
+    <div class="metric"><div class="m-num">3<small>基地</small></div><div class="m-lab">覆盖集团生产基地</div></div>
+    <div class="metric"><div class="m-num">1.2万<small>+</small></div><div class="m-lab">统一编码零件号</div></div>
+    <div class="metric"><div class="m-num">8000<small>+</small></div><div class="m-lab">图纸/BOM 结构化入库</div></div>
+    <div class="metric"><div class="m-num">25→3<small>分钟</small></div><div class="m-lab">跨厂调图时长</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">01</span><h2>项目背景</h2><span class="en">CONTEXT</span><span class="line"></span></div>
+  <p class="lead">集团多基地并行设计，中/日/英三语工程图纸与 BOM 散在文件服务器和纸质档，<b>物料、供应商、图纸、BOM 四套主数据割裂</b>。跨厂调图平均 25 分钟，ECN 工程变更靠人工通知下游、漏改导致错料。集团经营目标是"多基地协同设计 + 客户审厂零缺陷 + 停线损失归零"。</p>
+  <p class="tx">我的核心判断是：<b>主数据是需求计划与 MRP 能否落地的数据地基，不统一，后面任何供应链系统都是空中楼阁。</b>所以这个项目不是"做个图纸扫描归档功能"（那两三个月就能做完），而是搭一个可持续演进的主数据平台。</p>
+  <div class="cols">
+    <div class="panel warn"><h3>业务痛点</h3><ul>
+      <li><b>三语版本混乱</b>：中/日/英图纸版本不一致，审厂调图慢</li>
+      <li><b>ECN 靠人工通知</b>：工程变更漏改下游，导致错料与停线</li>
+      <li><b>编码不统一</b>：物料/图纸/BOM 多套编码，跨厂无法对齐</li>
+      <li><b>图纸检索慢</b>：按图号/物料找图平均 25 分钟</li>
+    </ul></div>
+    <div class="panel"><h3>产品目标</h3><ul>
+      <li><b>三轨编码统一</b>：物料/图纸/版本统一编码与字段字典</li>
+      <li><b>多语种解析</b>：OCR + 规则抽取标题栏/明细表/BOM 字段</li>
+      <li><b>ECN 实时推送</b>：变更事件经 MQ 推 ERP/MES，触发下游校验</li>
+      <li><b>多基地隔离</b>：factory_id 行级隔离，新基地可复用</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">02</span><h2>产品决策与关键取舍</h2><span class="en">DECISIONS</span><span class="line"></span></div>
+  <div class="decision">
+    <div class="q">Q1｜OCR 识别为什么配人工复核，不让 AI 直接写主数据？</div>
+    <div class="a">2017 年的 OCR（Tesseract 4）对多语种工程图纸标题栏、明细表的识别准确率有限（固定版式约 96%，非固定版式约 91%）。如果让识别结果直接写入主数据，一个错字就是错误物料编码，后果是错料停线。所以设计成<span class="opt">低置信度字段进人工复核队列，AI 不直接写主数据，人保留终审权</span>——这是"人机协同兜底"的经典范式，也是后来 AI 项目我一贯坚持的原则。</div>
+  </div>
+  <div class="decision">
+    <div class="q">Q2｜2017 年为什么选 Spring Cloud Netflix，而不是后来的 Alibaba 栈？</div>
+    <div class="a">技术选型必须看时间点。Nacos、Sentinel 2018 年才开源，Seata 2019 年才出现，2017 年根本用不上。当时主流是 <span class="opt">Spring Cloud Netflix（Eureka 注册 / Ribbon 负载 / Feign 调用 / Hystrix 熔断降级 / Zuul 网关）</span>。我用 Hystrix 做熔断降级与线程池隔离（fallback 兜底 OCR 超时），Zuul Filter + Redis 令牌桶手写限流。到案例 03 的 2019 年，才随生态成熟迁到 Alibaba 栈——<b>技术跟着时代走，才经得起追问。</b></div>
+  </div>
+  <div class="decision">
+    <div class="q">Q3｜检索为什么用 ES 全文 + OpenCV 特征，不用向量检索？</div>
+    <div class="a">向量语义检索（Embedding）是 2023 年后的事，2017 年不成立。当时用 <span class="opt">ES + IK 分词做全文检索，OpenCV ORB 特征做相似图检索</span>，支持按图号、物料、关键词和相似图形查找。方案受限于时代，但在当时是合理且有效的——面试我会如实讲年代约束下的选择，而不是把新技术硬套到旧项目上。</div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">03</span><h2>PRD 核心片段</h2><span class="en">PRODUCT REQUIREMENTS</span><span class="line"></span></div>
+  <div class="prd">
+    <div class="prd-head"><span class="fname">PRD_主数据与图纸解析平台_v2.0.md</span><span class="badge">Owner: 李伟斌 · v2.0 · 已评审</span></div>
+    <div class="prd-body">
+      <div class="prd-sec"><h4>用户故事 · User Stories</h4>
+        <div class="story"><span class="role">作为</span>生产准备工程师，<b>我想</b>按图号或物料快速检索到当前有效版本的图纸，<b>以便</b>客户审厂时能快速调图。</div>
+        <div class="story"><span class="role">作为</span>工艺工程师，<b>我想</b>ECN 变更后自动通知到相关工位并校验图纸版本，<b>以便</b>不因漏改导致错料。</div>
+        <div class="story"><span class="role">作为</span>新基地 IT，<b>我想</b>按 factory_id 接入即可复用集团主数据标准，<b>以便</b>不用从零建编码体系。</div>
+      </div>
+      <div class="prd-sec"><h4>需求池与优先级 · Backlog</h4>
+        <table>
+          <tr><th>优先级</th><th>需求</th><th>验收标准（Given/When/Then）</th></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>三轨编码与字段字典</b></td><td><span class="crit">GIVEN</span> 物料/图纸/版本 <span class="crit">WHEN</span> 按规则编码 <span class="crit">THEN</span> 全基地唯一且可对齐，字段口径一致</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>多语种图纸字段抽取</b></td><td><span class="crit">GIVEN</span> 中/日/英图纸 <span class="crit">WHEN</span> OCR + 模板抽取 <span class="crit">THEN</span> 标题栏/明细表结构化，低置信度进人工复核</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>ECN 变更推送</b></td><td><span class="crit">GIVEN</span> 图纸版本变更 <span class="crit">WHEN</span> 事件发布 <span class="crit">THEN</span> MQ 推送 ERP/MES 并触发下游版本校验</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>混合检索</b></td><td><span class="crit">GIVEN</span> 图号/物料/关键词/相似图 <span class="crit">WHEN</span> 检索 <span class="crit">THEN</span> 返回当前有效版本图纸，P50 ≤ 3 分钟</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>多基地数据隔离</b></td><td><span class="crit">GIVEN</span> 用户属某基地 <span class="crit">WHEN</span> 访问数据 <span class="crit">THEN</span> 仅可见本 factory_id 数据（行级隔离）</td></tr>
+        </table>
+      </div>
+      <div class="prd-sec"><h4>非功能需求 · NFR</h4>
+        <p class="tx" style="margin:0">图纸原文 MinIO 存储、主数据 MySQL 5.7 主从读写分离；OCR 服务超时熔断降级；三语操作手册；1 条产线试点后多基地推广；图纸版本与 BOM、工艺路线强绑定。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">04</span><h2>技术架构与技术选型</h2><span class="en">ARCHITECTURE</span><span class="line"></span></div>
+  <p class="tx">主导"解析层 → 主数据层 → 集成服务层"三层架构设计与核心模块开发。以下是 2017 年时代背景下的技术栈。</p>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>解析层 · 图纸识别</div>
+      <div class="arch-chips">
+        <div class="achip">Tesseract 4 + 版式模板<small>多语种 OCR</small></div>
+        <div class="achip">规则 / 词典 / CRF<small>实体抽取</small></div>
+        <div class="achip">人工复核队列<small>低置信度兜底</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>主数据层 · 编码与存储</div>
+      <div class="arch-chips">
+        <div class="achip">三轨编码模型<small>物料/图纸/版本</small></div>
+        <div class="achip">MySQL 5.7<small>主从读写分离</small></div>
+        <div class="achip">Redis 3<small>图号映射缓存 + 分布式锁</small></div>
+        <div class="achip">MinIO<small>原图存储</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>服务层 · 微服务治理（Netflix 栈）</div>
+      <div class="arch-chips">
+        <div class="achip">Java 8 / Spring Boot<small>服务化</small></div>
+        <div class="achip">Eureka + Ribbon + Feign<small>注册/负载/调用</small></div>
+        <div class="achip">Hystrix + Zuul<small>熔断降级 / 网关限流</small></div>
+        <div class="achip">Spring Security + JWT + RBAC<small>factory_id 行级隔离</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>检索与集成层</div>
+      <div class="arch-chips">
+        <div class="achip">ES + IK 分词<small>全文检索</small></div>
+        <div class="achip">OpenCV ORB<small>相似图特征检索</small></div>
+        <div class="achip">RabbitMQ<small>ECN 变更事件广播</small></div>
+        <div class="achip">Quartz + Docker + Jenkins<small>夜间对账 / 灰度发布</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>选型理由：</b>2017 年前端用 Vue2 + Element UI（不用 TS，当时前端还没普遍上 TS）；微服务用 Spring Cloud Netflix 全家桶（Alibaba 栈此时尚未成熟）；OCR 用 Tesseract 4 + 固定版式模板；检索用 ES + OpenCV 特征（向量语义检索 2023 后才成立）；RabbitMQ 是当年制造业主流选型。<b>每个组件都踩在 2017 的时间点上，经得起技术面试官按年代追问。</b></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">05</span><h2>实施与交付</h2><span class="en">DELIVERY</span><span class="line"></span></div>
+  <div class="flow">
+    <div class="flow-step"><div class="fs-n">STEP 1</div><div class="fs-t">编码统一</div><div class="fs-d">三轨编码 + 字段字典 + 权限规则</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 2</div><div class="fs-t">解析上线</div><div class="fs-d">OCR + 模板抽取 + 人工复核队列</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 3</div><div class="fs-t">试点验证</div><div class="fs-d">1 条产线试点，UAT + 培训</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 4</div><div class="fs-t">集成打通</div><div class="fs-d">API 网关对接 ERP/MES，ECN 推送</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 5</div><div class="fs-t">多基地推广</div><div class="fs-d">factory_id 隔离，新基地复用</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">06</span><h2>成果与 ROI</h2><span class="en">OUTCOME</span><span class="line"></span></div>
+  <div class="res-grid">
+    <div class="res-item"><div class="rv">1.2万+ / 8000+</div><div class="rl">零件号 / 图纸入库</div><div class="rc">覆盖 3 个基地结构化入库</div></div>
+    <div class="res-item"><div class="rv">25→3 分钟</div><div class="rl">跨厂调图时长</div><div class="rc">P50 抽样口径</div></div>
+    <div class="res-item"><div class="rv">94% / 98%</div><div class="rl">OCR 准确率 / 三语一致率</div><div class="rc">OCR 关键字段抽样 800 份人工校验</div></div>
+    <div class="res-item"><div class="rv">约 9 个月</div><div class="rl">静态回本周期</div><div class="rc">投入约 280 万，年化收益约 390 万</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">07</span><h2>复盘与反思</h2><span class="en">REFLECTION</span><span class="line"></span></div>
+  <div class="reflect"><ul>
+    <li><b>技术选型的本质是"在正确的时间做正确的选择"</b>：这个 2017 项目最大的价值，是它成了我后面所有项目技术演进的起点。面试时我按年代讲清每一步为什么这么选，比堆一串新技术名词更有说服力。</li>
+    <li><b>人机协同兜底是长期原则</b>：从这里的"OCR 低置信度人工复核"，到案例 01 的"AI 建议先待审"，我在 AI 落地上一以贯之——不追求炫技的全自动，追求可信赖的人机协同。</li>
+    <li><b>如果重做</b>：版式模板维护成本较高，图纸格式一变就要调模板；如果重做，会更早考虑版式自适应。但受限于 2017 年技术，当时的选择是合理的。</li>
+  </ul></div>
+</div></section>
+
+<section class="bottom"><div class="wrap">
+  <p class="tx" style="margin-bottom:18px">四个案例看完了。查看完整履历，或直接联系我。</p>
+  <div class="btns">
+    <a href="index.html" class="btn primary">返回主页</a>
+    <a href="mailto:382488114@qq.com" class="btn">联系我</a>
+    <a href="简历.pdf" class="btn">下载简历 PDF</a>
+  </div>
+</div></section>
+
+<footer>© 2026 <span class="gold">李伟斌</span> · 供应链产品经理 · 把事落地的复合型 PM</footer>
+
+</body>
+</html>

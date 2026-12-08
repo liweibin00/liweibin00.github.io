@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例 03 · 集团采购协同与供应商质量风控平台 — 李伟斌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<link rel="stylesheet" href="assets/case.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a href="index.html" class="back-link"><span class="arw">←</span> 返回主页</a>
+  <div class="brand">李伟斌 <span>/ 案例 03</span></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">CASE STUDY 03 · 漳州矢崎汽配（集团）· 2019.04 — 2023.10</div>
+  <h1>集团采购协同与<br>供应商质量风控平台</h1>
+  <p class="oneline">面向集团多工厂、180+ 家供应商，把客户审厂、来料异常、8D 整改从邮件+Excel 搬进端到端线上闭环，用规则引擎、SPC 预警、知识图谱和 AHP 分级，把质量数据从"事后统计"变成<b>"前置预警 + 联动采购决策"</b>。</p>
+  <div class="meta-row">
+    <span><b>角色</b>　数字化产品负责人</span>
+    <span><b>周期</b>　2019.04 — 2023.10（分 3 期）</span>
+    <span><b>规模</b>　集团多工厂 · 180+ 供应商</span>
+    <span><b>类型</b>　集团级平台 · 分期演进</span>
+  </div>
+  <div class="tags">
+    <span class="tag">采购协同 SRM</span><span class="tag">供应商准入/份额</span><span class="tag">8D/CAPA</span>
+    <span class="tag b">Drools 规则引擎</span><span class="tag b">SPC/Cpk</span><span class="tag b">Neo4j 知识图谱</span>
+    <span class="tag b">AHP 评分</span><span class="tag g">IATF 16949 / VDA6.3</span>
+  </div>
+</div></header>
+
+<section class="sect"><div class="wrap">
+  <div class="metrics">
+    <div class="metric"><div class="m-num">180<small>+</small></div><div class="m-lab">供应商准入分级</div></div>
+    <div class="metric"><div class="m-num">6.5→2.3<small>天</small></div><div class="m-lab">异常平均闭环时长</div></div>
+    <div class="metric"><div class="m-num">95<small>%</small></div><div class="m-lab">来料批次追溯覆盖</div></div>
+    <div class="metric"><div class="m-num">3<small>期</small></div><div class="m-lab">灰度上线 · 年化收益约 520 万</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">01</span><h2>项目背景</h2><span class="en">CONTEXT</span><span class="line"></span></div>
+  <p class="lead">集团多工厂、上百家供应商，客户审厂、来料异常、8D 整改全靠邮件 + Excel，质量与交付数据不贯通、无前置预警，同类缺陷反复发生。而下游新能源客户对<b>来料批次追溯、PPAP/审核资料电子化</b>提出硬要求——这类能力直接决定能不能进新客户的合格供应商名录。</p>
+  <p class="tx">我把它定性为<b>"拿单资质"而非单纯内部提效</b>：这不是省几个人力的问题，是能不能拿到新能源订单的战略能力。这个定位也决定了项目在集团内的优先级和资源投入。</p>
+  <div class="cols">
+    <div class="panel warn"><h3>业务痛点</h3><ul>
+      <li><b>流转不可追溯</b>：异常靠邮件+纸质，跨质量/采购/生产流转无留痕</li>
+      <li><b>无前置预警</b>：供应商质量靠人工统计，同类缺陷反复发生</li>
+      <li><b>拿单资质风险</b>：批次追溯与 PPAP 电子化不达标，进不了新能源客户名录</li>
+      <li><b>评分靠拍脑袋</b>：供应商分级主观，采购份额分配缺依据</li>
+    </ul></div>
+    <div class="panel"><h3>产品目标</h3><ul>
+      <li><b>端到端闭环</b>：来料检验→异常→根因→整改→供应商画像</li>
+      <li><b>规则可配置</b>：审核条款/8D/IATF 转成业务可自助调整的校验规则</li>
+      <li><b>前置预警</b>：SPC 控制图异常检测 + 知识图谱辅助根因</li>
+      <li><b>科学分级</b>：AHP 模型自动评分，联动采购准入与份额</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">02</span><h2>产品决策与关键取舍</h2><span class="en">DECISIONS</span><span class="line"></span></div>
+  <div class="decision">
+    <div class="q">Q1｜为什么用规则引擎，而不是把审核条款写死在代码里？</div>
+    <div class="a">客户审核条款和标准（IATF 16949 / VDA6.3）会随客户和年份变化。如果写死在代码里，每次标准更新都要开发改代码、重新上线——这在多客户场景下不可持续。所以选 <span class="opt">Drools 规则引擎</span>，把条款做成业务方可自助配置的规则与审批流，阈值调整不改代码。<b>这是从"交付一个系统"到"交付一种能力"的转变。</b></div>
+  </div>
+  <div class="decision">
+    <div class="q">Q2｜为什么要上知识图谱做根因分析？</div>
+    <div class="a">来料异常的根因往往跨环节：某个缺陷可能关联特定工序、某个供应商、某个批次。关系型数据库查这种多跳关联很吃力。<span class="opt">Neo4j 构建"缺陷—工序—供应商—批次"图谱</span>，能快速定位复发模式、关联历史同类案例，把"这次为什么坏"从经验判断变成可追溯的关联分析。</div>
+  </div>
+  <div class="decision">
+    <div class="q">Q3｜AHP 评分模型的权重怎么定，会不会太主观？</div>
+    <div class="a">用层次分析法（AHP）把供应商评价拆成质量 40% / 交付 30% / 成本 20% / 响应 10%，权重来自与采购、质量、生产部门的评审共识，<b>参数化后可随时调整</b>。关键不是权重本身多精确，而是让分级从"采购主管拍脑袋"变成"有据可依、可解释、可复算"——评分联动准入和份额分配，供应商也认。</div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">03</span><h2>PRD 核心片段</h2><span class="en">PRODUCT REQUIREMENTS</span><span class="line"></span></div>
+  <div class="prd">
+    <div class="prd-head"><span class="fname">PRD_采购协同与质量风控_v4.0.md</span><span class="badge">Owner: 李伟斌 · v4.0 · 已评审</span></div>
+    <div class="prd-body">
+      <div class="prd-sec"><h4>用户故事 · User Stories</h4>
+        <div class="story"><span class="role">作为</span>来料检验员，<b>我想</b>扫码检验后异常自动按严重度分派责任工程师，<b>以便</b>不用逐层邮件通知。</div>
+        <div class="story"><span class="role">作为</span>质量工程师，<b>我想</b>看到某缺陷关联的历史同类案例和可能的根因，<b>以便</b>8D 报告写得更快更准。</div>
+        <div class="story"><span class="role">作为</span>采购经理，<b>我想</b>按质量/交付评分自动给供应商分级并联动份额，<b>以便</b>采购决策有据可依。</div>
+      </div>
+      <div class="prd-sec"><h4>需求池与优先级 · Backlog</h4>
+        <table>
+          <tr><th>优先级</th><th>需求</th><th>验收标准（Given/When/Then）</th></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>异常状态机与 8D 闭环</b></td><td><span class="crit">GIVEN</span> 来料异常发现 <span class="crit">WHEN</span> 按严重度分派 <span class="crit">THEN</span> 走围堵→根因→整改→关闭节点，全程留痕可追溯</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>可配置校验规则</b></td><td><span class="crit">GIVEN</span> 客户审核条款变更 <span class="crit">WHEN</span> 业务方调整规则阈值 <span class="crit">THEN</span> 立即生效、无需改代码重新上线</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>批次追溯</b></td><td><span class="crit">GIVEN</span> 来料批次入库 <span class="crit">WHEN</span> 查询任一成品 <span class="crit">THEN</span> 可反查到供应商、批次、检验记录</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>SPC 异常预警</b></td><td><span class="crit">GIVEN</span> 关键特性数据 <span class="crit">WHEN</span> 越界或连续趋势 <span class="crit">THEN</span> 自动告警并分派责任工程师</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>AHP 供应商分级</b></td><td><span class="crit">GIVEN</span> 月度质量/交付/成本数据 <span class="crit">WHEN</span> 评分计算 <span class="crit">THEN</span> 自动生成等级并联动准入与份额建议</td></tr>
+        </table>
+      </div>
+      <div class="prd-sec"><h4>非功能需求 · NFR</h4>
+        <p class="tx" style="margin:0">检验数据高峰削峰（Sentinel 限流）；异常单跨 QMS/ERP/MES 分布式事务一致性（Seata）；供应商评分按月度快照；对接集团 SSO 单点登录；多工厂数据隔离；规则变更留版本记录。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">04</span><h2>技术架构与技术演进</h2><span class="en">ARCHITECTURE</span><span class="line"></span></div>
+  <p class="tx">这个项目跨度 4 年半，技术栈不是一次建成，而是<b>跟着业务从单厂扩到集团多工厂、跟着生态成熟度迭代换代</b>——这本身就是技术选型能力的体现。</p>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>接入层 · 多角色门户</div>
+      <div class="arch-chips">
+        <div class="achip">Vue2 → Vue3 + Element Plus<small>2021 升级节点</small></div>
+        <div class="achip">ECharts 质量驾驶舱<small>指标与趋势可视化</small></div>
+        <div class="achip">OAuth2 SSO<small>对接集团统一身份</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>服务层 · 微服务治理</div>
+      <div class="arch-chips">
+        <div class="achip">Spring Boot 2.x<small>2019 底座</small></div>
+        <div class="achip">Spring Cloud Alibaba<small>Nacos / Sentinel / Gateway / Seata / SkyWalking</small></div>
+        <div class="achip">Drools<small>规则引擎</small></div>
+        <div class="achip">Seata<small>跨系统分布式事务</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>智能层 · 检测与分析</div>
+      <div class="arch-chips">
+        <div class="achip">Python SPC<small>X-bar/R、Cpk 异常检测</small></div>
+        <div class="achip">Neo4j<small>缺陷—工序—供应商—批次图谱</small></div>
+        <div class="achip">AHP 模型<small>供应商评分分级</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>数据层 · 存储与集成</div>
+      <div class="arch-chips">
+        <div class="achip">MySQL + ShardingSphere<small>2021 分库分表</small></div>
+        <div class="achip">Redis + Caffeine<small>二级缓存评分与规则</small></div>
+        <div class="achip">RocketMQ<small>替换 RabbitMQ 承载事件流</small></div>
+        <div class="achip">Docker → K8s<small>2021 容器迁移</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>技术演进主线：</b>2019 从案例 01 的 Netflix 栈迁到 Alibaba 栈（Nacos 2018 开源、2019 毕业；Sentinel 2018；Seata 2019；RocketMQ 替换 RabbitMQ）；2021 升级 Vue3、容器迁 K8s、MySQL 引 ShardingSphere、Redis 加 Caffeine 二级缓存。<b>每一次换代都由业务规模或生态成熟度驱动，不是堆名词。</b>面试我会讲清这条主线，以及每个组件"为什么选、解决什么问题"。</div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">05</span><h2>实施与交付</h2><span class="en">DELIVERY</span><span class="line"></span></div>
+  <div class="flow">
+    <div class="flow-step"><div class="fs-n">PHASE 1</div><div class="fs-t">异常闭环</div><div class="fs-d">2019 起，来料异常与 8D 线上闭环</div></div>
+    <div class="flow-step"><div class="fs-n">PHASE 2</div><div class="fs-t">预警与图谱</div><div class="fs-d">SPC 预警 + 知识图谱根因</div></div>
+    <div class="flow-step"><div class="fs-n">PHASE 3</div><div class="fs-t">分级与联动</div><div class="fs-d">AHP 评分联动准入与份额</div></div>
+    <div class="flow-step"><div class="fs-n">2021</div><div class="fs-t">架构升级</div><div class="fs-d">Vue3 + K8s + 分库分表</div></div>
+    <div class="flow-step"><div class="fs-n">持续</div><div class="fs-t">推广复盘</div><div class="fs-d">多工厂灰度试点→推广+培训</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">06</span><h2>成果与 ROI</h2><span class="en">OUTCOME</span><span class="line"></span></div>
+  <div class="res-grid">
+    <div class="res-item"><div class="rv">180+ 家</div><div class="rl">供应商纳入准入分级</div><div class="rc">集团口径 · 试点范围</div></div>
+    <div class="res-item"><div class="rv">6.5→2.3 天</div><div class="rl">异常平均闭环时长</div><div class="rc">异常单创建至关闭口径</div></div>
+    <div class="res-item"><div class="rv">95%</div><div class="rl">来料批次追溯覆盖</div><div class="rc">满足新能源客户 PPAP 要求</div></div>
+    <div class="res-item"><div class="rv">约 14 个月</div><div class="rl">静态回本周期</div><div class="rc">3 期投入约 620 万，年化收益约 520 万</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">07</span><h2>复盘与反思</h2><span class="en">REFLECTION</span><span class="line"></span></div>
+  <div class="reflect"><ul>
+    <li><b>把"拿单资质"讲清楚，项目才拿到资源</b>：一开始它被当成内部提效工具，优先级不高。当我把它重新定性为"进新能源客户名录的硬门槛"，集团才真正重视——PM 要会把技术项目翻译成业务价值。</li>
+    <li><b>规则可配置是长期主义</b>：多客户、多标准变化快，把条款做成可配置参数，比一次性写死省下大量后续开发成本。</li>
+    <li><b>如果重做</b>：知识图谱的维护成本高于预期，后期数据录入跟不上会导致图谱衰减；如果重做，会把"图谱数据维护"设计成业务流程的一部分，而不是额外负担。</li>
+  </ul></div>
+</div></section>
+
+<section class="bottom"><div class="wrap">
+  <p class="tx" style="margin-bottom:18px">还有 1 个集团级项目案例，以及我的完整履历。</p>
+  <div class="btns">
+    <a href="case-04.html" class="btn primary">下一个案例：主数据治理与图纸解析 →</a>
+    <a href="index.html" class="btn">返回主页</a>
+    <a href="mailto:382488114@qq.com" class="btn">联系我</a>
+  </div>
+</div></section>
+
+<footer>© 2026 <span class="gold">李伟斌</span> · 供应链产品经理 · 把事落地的复合型 PM</footer>
+
+</body>
+</html>

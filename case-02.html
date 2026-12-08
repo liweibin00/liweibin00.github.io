@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>案例 02 · 体系文件数字化与供应链五模块 · OTD 全链路 — 李伟斌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<link rel="stylesheet" href="assets/case.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a href="index.html" class="back-link"><span class="arw">←</span> 返回主页</a>
+  <div class="brand">李伟斌 <span>/ 案例 02</span></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">CASE STUDY 02 · 精一诚科技 · 2023.11 — 2025.03</div>
+  <h1>体系文件数字化落地<br>与供应链五模块 · OTD 全链路打通</h1>
+  <p class="oneline">小微企业从纸面体系到系统落地的从 0 到 1：以客户审厂为约束先把文件管规范，再把文件要求转成系统规则，最终以金蝶 K3 为底座打通<b>订单→需求计划→采购协同→MRP→库存优化→仓储物流→交付</b>全链路。</p>
+  <div class="meta-row">
+    <span><b>角色</b>　数字化产品经理（兼项目负责人）</span>
+    <span><b>周期</b>　2023.11 — 2025.03</span>
+    <span><b>团队</b>　5 人 IT 团队 + 外包开发</span>
+    <span><b>类型</b>　从 0 到 1 · 甲方管控</span>
+  </div>
+  <div class="tags">
+    <span class="tag">金蝶 K3</span><span class="tag">需求计划/MRP</span><span class="tag">库存优化</span>
+    <span class="tag">仓储物流 WMS·TMS</span><span class="tag">OTD</span><span class="tag">体系文件治理</span>
+    <span class="tag b">Spring Boot 3</span><span class="tag b">Vue3+TS</span><span class="tag b">ClickHouse</span><span class="tag g">甲方供应商管控</span>
+  </div>
+</div></header>
+
+<section class="sect"><div class="wrap">
+  <div class="metrics">
+    <div class="metric"><div class="m-num">3天→4<small>h</small></div><div class="m-lab">客户审厂资料齐套</div></div>
+    <div class="metric"><div class="m-num">418<small>/575</small></div><div class="m-lab">表单线上审批</div></div>
+    <div class="metric"><div class="m-num">74→89<small>%</small></div><div class="m-lab">订单准时交付率 OTD</div></div>
+    <div class="metric"><div class="m-num">78→92<small>%</small></div><div class="m-lab">计划达成率</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">01</span><h2>项目背景</h2><span class="en">CONTEXT</span><span class="line"></span></div>
+  <p class="lead">公司已有 <b>1,264 份四级体系文件（3 手册 / 36 程序 / 648 作业指导 / 575 表单，非从零搭建）</b>，但全部纸面 / 共享盘管理，版本与现场执行脱节。客户审厂（第二方审核）时缺项、旧版误用、资料临时拼凑；同时 575 份表单全靠 Excel 手工填报，金蝶 K3 与业务数据两张皮，订单交期、库存、在制数据不同步。</p>
+  <p class="tx">我明确把它定位成一句话：<b>"先把体系文件管规范，再把文件要求转成系统规则，最后打通 OTD 全链路"</b>——不是三件事，是一条因果链。因为我发现大量系统落地失败，根子在于业务规则本身没成文、没受控，系统只是把混乱固化得更快。</p>
+  <div class="cols">
+    <div class="panel warn"><h3>业务痛点</h3><ul>
+      <li><b>审厂资料难齐套</b>：文件版本混乱，客户审核前临时拼凑，耗时 3 天</li>
+      <li><b>文件与执行脱节</b>：作业指导书写一套、现场做一套，审核证据链断裂</li>
+      <li><b>表单全手工</b>：575 份 Excel 填报，汇总慢、易错、不可追溯</li>
+      <li><b>数据不同步</b>：K3 与业务两张皮，交期/库存/在制靠人工汇总</li>
+      <li><b>OTD 不可视</b>：下游客户要交期可视与批次追溯，直接影响续单</li>
+    </ul></div>
+    <div class="panel"><h3>产品目标</h3><ul>
+      <li><b>文件受控</b>：以审厂条款为约束统一编号/版本/受控/审批，三者一致</li>
+      <li><b>文件数字化</b>：唯一有效版本电子发布、旧版回收、审批留痕、到期提醒</li>
+      <li><b>规则转系统</b>：把体系条款翻译成系统字段、流程规则、状态机</li>
+      <li><b>OTD 打通</b>：以 K3 为底座串起五模块，五大系统数据闭环</li>
+      <li><b>可扩展</b>：做成 API 中台 + 适配器，未来接系统不改核心</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">02</span><h2>产品决策与关键取舍</h2><span class="en">DECISIONS</span><span class="line"></span></div>
+  <div class="decision">
+    <div class="q">Q1｜为什么先做体系文件治理，而不是直接上系统？</div>
+    <div class="a">我判断<b>混乱的规则不能被数字化，只能被更快固化</b>。如果文件版本都不可控，把表单搬上线只会让错误版本被更快地电子化分发。所以第一步是被很多 PM 跳过、但最关键的一步：以客户审厂条款为约束，先把 1,264 份文件的编号、版本、受控状态、审批模板统一，完成修订、补充、新增、作废（DCN），保证"文件要求 = 现场执行 = 审核证据"三者一致，再谈系统化。</div>
+  </div>
+  <div class="decision">
+    <div class="q">Q2｜为什么选金蝶 K3 做底座，而不是全自研？</div>
+    <div class="a">小微企业无专职开发、预算有限，<span class="opt">按"约束选型"</span>：以 K3 做财务/供应链数据底座（成熟、国产、对标 SAP/Oracle 模块逻辑），自研只做 K3 做不了的复杂校验、五系统适配和表单/流程引擎。低代码起步快速验证，Java 定制补关键环节——把钱花在刀刃上，避免全自研的无底洞。</div>
+  </div>
+  <div class="decision">
+    <div class="q">Q3｜OTD 全链路里，"齐套校验"为什么这么重要？</div>
+    <div class="a">制造业交期延误最常见的根因不是产能，而是<b>物料没齐套就开工、中途缺料停线</b>。所以我在 MRP 环节专门定义齐套校验规则：工单下达前校验物料可用性，不齐套不投产并预警。这一个规则上线后，交期异常响应从 48h 压到 8h，是 OTD 提升的最大贡献点。</div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">03</span><h2>PRD 核心片段</h2><span class="en">PRODUCT REQUIREMENTS</span><span class="line"></span></div>
+  <p class="tx">真实 PRD 关键节选（脱敏），展示从业务规则到可验收需求的定义过程。</p>
+  <div class="prd">
+    <div class="prd-head"><span class="fname">PRD_供应链五模块与OTD打通_v3.1.md</span><span class="badge">Owner: 李伟斌 · v3.1 · 已评审</span></div>
+    <div class="prd-body">
+      <div class="prd-sec"><h4>用户故事 · User Stories</h4>
+        <div class="story"><span class="role">作为</span>计划员，<b>我想</b>工单下达前自动校验物料齐套情况，<b>以便</b>避免开工后缺料停线。</div>
+        <div class="story"><span class="role">作为</span>质量经理，<b>我想</b>客户审厂时能一键调出所有文件的当前有效版本和审核证据，<b>以便</b>不再临时拼凑资料。</div>
+        <div class="story"><span class="role">作为</span>仓储主管，<b>我想</b>PDA 扫码完成入库/库位/发货，<b>以便</b>库存和在制数据实时同步到 K3。</div>
+      </div>
+      <div class="prd-sec"><h4>需求池与优先级 · Backlog</h4>
+        <table>
+          <tr><th>优先级</th><th>需求</th><th>验收标准（Given/When/Then）</th></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>四级文件受控发布</b></td><td><span class="crit">GIVEN</span> 文件变更 DCN <span class="crit">WHEN</span> 审批通过 <span class="crit">THEN</span> 新版本电子发布、旧版自动回收作废、全程留痕</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>MRP 齐套校验</b></td><td><span class="crit">GIVEN</span> 工单待下达 <span class="crit">WHEN</span> 物料不齐套 <span class="crit">THEN</span> 阻断投产并推送缺料预警给采购</td></tr>
+          <tr><td><span class="pri p0">P0</span></td><td><b>OTD 全链路状态流转</b></td><td><span class="crit">GIVEN</span> 销售订单生成 <span class="crit">WHEN</span> 流转至各节点 <span class="crit">THEN</span> 交期/库存/在制状态在看板实时可视</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>PDA 扫码仓储</b></td><td><span class="crit">GIVEN</span> 物料到货 <span class="crit">WHEN</span> PDA 扫码 <span class="crit">THEN</span> 入库/库位/发货状态回传 K3</td></tr>
+          <tr><td><span class="pri p1">P1</span></td><td><b>表单电子化</b></td><td><span class="crit">GIVEN</span> 纸质表单 <span class="crit">WHEN</span> 迁入系统 <span class="crit">THEN</span> 418 份表单可线上填报+审批+留痕</td></tr>
+        </table>
+      </div>
+      <div class="prd-sec"><h4>非功能需求 · NFR</h4>
+        <p class="tx" style="margin:0">跨系统单据最终一致（幂等/重试/对账）；单据状态变更 T+0 同步；RBAC 到字段级；表单引擎与流程规则可复制到新业务线；集成层适配器模式，接新系统不改核心。</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">04</span><h2>技术架构与技术选型</h2><span class="en">ARCHITECTURE</span><span class="line"></span></div>
+  <p class="tx">主导架构选型与核心模块设计，同期编写技术标、组织选型评标、管控外包交付与验收。</p>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>接入层 · 多端</div>
+      <div class="arch-chips">
+        <div class="achip">Vue3 + TypeScript<small>表单与业务看板</small></div>
+        <div class="achip">Element Plus + ECharts 5<small>UI 与数据大屏</small></div>
+        <div class="achip">H5 / PDA 扫码端<small>厂内物流与成品仓</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>应用层 · 业务引擎</div>
+      <div class="arch-chips">
+        <div class="achip">低代码表单/流程引擎<small>起步快速验证</small></div>
+        <div class="achip">Java / Spring Boot 3<small>K3 对接 + 复杂校验定制</small></div>
+        <div class="achip">Spring Cloud Alibaba 2022.x<small>微服务治理</small></div>
+        <div class="achip">体系文件受控模块<small>DCN 变更 · 版本发布</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>集成层 · API 中台（适配器模式）</div>
+      <div class="arch-chips">
+        <div class="achip">API 网关 + 适配器<small>统一对接五系统</small></div>
+        <div class="achip">幂等 / 重试 / 对账<small>跨系统单据一致性</small></div>
+        <div class="achip">RocketMQ<small>单据状态事件流</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>数据层 · 存储与分析</div>
+      <div class="arch-chips">
+        <div class="achip">金蝶 K3<small>财务/供应链底座</small></div>
+        <div class="achip">MySQL + Redis<small>业务数据 + 审批流/字典缓存</small></div>
+        <div class="achip">ClickHouse<small>OTD 与库存指标分析</small></div>
+        <div class="achip">Docker + K8s + Jenkins<small>容器化与 CI/CD</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>选型理由：</b>低代码起步解决"无专职开发又要快速见效"的约束，Java/Spring Boot 3 定制 K3 对接与齐套校验等复杂逻辑；适配器模式 + 幂等/重试/对账是五系统集成数据一致的关键（这是被很多项目忽略、上线后最易出问题的地方）；Vue3+TS 支撑复杂表单与看板；ClickHouse 做 OTD 指标 OLAP。技术栈与案例 03 的 K8s 迁移接得上，是"云原生 + 中台化集成"的延续。</div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">05</span><h2>实施与交付</h2><span class="en">DELIVERY</span><span class="line"></span></div>
+  <div class="flow">
+    <div class="flow-step"><div class="fs-n">STEP 1</div><div class="fs-t">文件治理</div><div class="fs-d">审厂约束下统一编号/版本/受控，修订补充新增</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 2</div><div class="fs-t">规则转译</div><div class="fs-d">体系条款→系统字段/流程/状态机</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 3</div><div class="fs-t">五系统集成</div><div class="fs-d">K3/MES/WMS/TMS/QMS 适配器对接</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 4</div><div class="fs-t">分批上线</div><div class="fs-d">表单→OTD→仓储，逐步灰度</div></div>
+    <div class="flow-step"><div class="fs-n">STEP 5</div><div class="fs-t">验收复盘</div><div class="fs-d">UAT + 培训 + 上线复盘迭代</div></div>
+  </div>
+  <p class="tx" style="margin-top:20px">甲方管控贯穿全程：编写技术标与需求说明书、组织供应商选型评标、完成 ROI 测算、管控外包交付质量与验收，管理 5 人 IT 团队。</p>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">06</span><h2>成果与 ROI</h2><span class="en">OUTCOME</span><span class="line"></span></div>
+  <div class="res-grid">
+    <div class="res-item"><div class="rv">3天→4h</div><div class="rl">客户审厂资料齐套</div><div class="rc">最近两次审厂统计口径 · 旧版误用与缺项归零</div></div>
+    <div class="res-item"><div class="rv">418/575</div><div class="rl">表单线上填报审批</div><div class="rc">表单上线台账口径 · 3,200 SKU 统一编码</div></div>
+    <div class="res-item"><div class="rv">74→89% / 78→92%</div><div class="rl">OTD / 计划达成率</div><div class="rc">按订单行客户承诺交期 / 月度按期完工工单</div></div>
+    <div class="res-item"><div class="rv">约 8 个月</div><div class="rl">静态回本周期</div><div class="rc">投入约 46 万，首年可量化收益约 55 万 + 释放占用资金约 90 万</div></div>
+  </div>
+</div></section>
+
+<section class="sect"><div class="wrap">
+  <div class="sect-head"><span class="idx">07</span><h2>复盘与反思</h2><span class="en">REFLECTION</span><span class="line"></span></div>
+  <div class="reflect"><ul>
+    <li><b>先治规则再上系统</b>：这个顺序是我最想强调的方法论。跳过文件治理直接数字化，等于把混乱固化。客户审厂这个外部约束，反而成了推动文件规范的最佳抓手。</li>
+    <li><b>齐套校验是 OTD 的杠杆点</b>：不是所有改造都等效，找到"物料没齐套就开工"这个根因规则，一个改动带来的收益超过一堆界面优化。</li>
+    <li><b>如果重做</b>：会更早把仓储扫码纳入一期（当时排到后面，导致库存数据同步滞后了一段时间）；适配器层会一开始就把对账机制设计进去，而不是上线后补。</li>
+  </ul></div>
+</div></section>
+
+<section class="bottom"><div class="wrap">
+  <p class="tx" style="margin-bottom:18px">还有 2 个集团级项目案例，以及我的完整履历。</p>
+  <div class="btns">
+    <a href="case-03.html" class="btn primary">下一个案例：采购协同与质量风控 →</a>
+    <a href="index.html" class="btn">返回主页</a>
+    <a href="mailto:382488114@qq.com" class="btn">联系我</a>
+  </div>
+</div></section>
+
+<footer>© 2026 <span class="gold">李伟斌</span> · 供应链产品经理 · 把事落地的复合型 PM</footer>
+
+</body>
+</html>
