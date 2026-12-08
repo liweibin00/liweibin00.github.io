@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="李伟斌 · 供应链产品经理 — 制造业供应链数字化，把事落地的复合型 PM。">
+<title>李伟斌 · 供应链产品经理</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<style>
+:root{
+  --bg:#0d0d0d; --bg2:#141414; --card:#1a1a1a; --card-h:#222222;
+  --border:#2a2a2a; --border-h:#3a3a3a;
+  --text:#f2f2f2; --sub:#8a8a8a; --muted:#6f6f6f;
+  --gold:#c9a66b; --gold-h:#d8b980; --gold-soft:rgba(201,166,107,.10); --gold-glow:rgba(201,166,107,.18);
+  --green:#7cb97c; --blue:#7fa8c9;
+  --radius:16px; --radius-s:10px;
+  --maxw:920px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.75; font-size:15px; -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--gold-glow);color:var(--gold-h)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{
+  position:sticky;top:0;z-index:50;background:rgba(13,13,13,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-brand{font-weight:700;letter-spacing:.5px;font-size:15px}
+.nav-brand .dot{color:var(--gold)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{color:var(--sub);font-size:13.5px;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-links .cta{
+  color:var(--gold);border:1px solid var(--gold);padding:6px 14px;border-radius:20px;font-size:12.5px;
+  transition:all .2s;
+}
+.nav-links .cta:hover{background:var(--gold);color:var(--bg)}
+.menu-btn{display:none;background:none;border:0;color:var(--text);font-size:22px;cursor:pointer}
+
+/* hero */
+header{padding:88px 0 60px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+header::before{
+  content:"";position:absolute;top:-140px;right:-120px;width:420px;height:420px;
+  background:radial-gradient(circle,var(--gold-glow) 0%,transparent 68%);pointer-events:none;
+}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:13px;letter-spacing:1px;margin-bottom:22px}
+.hero-tag .bar{width:26px;height:1px;background:var(--gold)}
+h1{font-size:52px;line-height:1.15;font-weight:800;letter-spacing:-1px;margin-bottom:10px}
+h1 .en{display:block;font-size:17px;font-weight:500;color:var(--muted);letter-spacing:2px;margin-top:10px}
+.hero-role{font-size:20px;color:var(--text);margin:20px 0 12px;font-weight:600}
+.hero-role .hl{color:var(--gold)}
+.hero-desc{color:var(--sub);max-width:640px;font-size:15px;margin-bottom:28px}
+.hero-desc b{color:var(--text);font-weight:600}
+.hero-links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:24px;font-size:13.5px;
+  border:1px solid var(--border-h);color:var(--text);transition:all .2s;background:var(--card);
+}
+.btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn.primary{background:var(--gold);color:var(--bg);border-color:var(--gold);font-weight:600}
+.btn.primary:hover{background:var(--gold-h);color:var(--bg)}
+.btn svg{width:15px;height:15px;fill:currentColor}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-s);padding:20px 18px;transition:all .25s}
+.stat:hover{border-color:var(--border-h);background:var(--card-h);transform:translateY(-3px)}
+.stat .num{font-size:30px;font-weight:800;color:var(--gold);line-height:1;letter-spacing:-1px}
+.stat .num small{font-size:15px;font-weight:600}
+.stat .lab{color:var(--sub);font-size:12.5px;margin-top:10px}
+
+/* section */
+section{padding:76px 0;border-bottom:1px solid var(--border)}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:36px}
+.sec-head h2{font-size:28px;font-weight:800;letter-spacing:-.5px}
+.sec-head .en{color:var(--muted);font-size:14px;letter-spacing:1px}
+.sec-head .line{flex:1;height:1px;background:var(--border)}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:start}
+.about-text p{color:var(--sub);margin-bottom:16px}
+.about-text p b{color:var(--text);font-weight:600}
+.about-text .lead{color:var(--text);font-size:17px;line-height:1.8;margin-bottom:20px}
+.fact{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-s);padding:16px 18px;margin-bottom:12px}
+.fact .k{color:var(--gold);font-size:12px;letter-spacing:.5px;margin-bottom:6px}
+.fact .v{color:var(--text);font-size:14px}
+
+/* experience timeline */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:1px;background:var(--border)}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{content:"";position:absolute;left:-26px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--gold)}
+.tl-date{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.5px}
+.tl-role{font-size:19px;font-weight:700;margin:4px 0 2px}
+.tl-co{color:var(--sub);font-size:14px;margin-bottom:12px}
+.tl-item ul{list-style:none;padding:0}
+.tl-item li{color:var(--sub);font-size:14px;padding-left:18px;position:relative;margin-bottom:7px}
+.tl-item li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+.tl-item li b{color:var(--text);font-weight:600}
+
+/* projects */
+.projects{display:flex;flex-direction:column;gap:18px}
+.proj{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .25s}
+.proj:hover{border-color:var(--border-h);background:var(--card-h)}
+.proj-top{padding:24px 26px;cursor:pointer;display:flex;gap:20px;align-items:flex-start}
+.proj-idx{font-size:13px;color:var(--gold);font-weight:700;min-width:34px;padding-top:4px;font-variant-numeric:tabular-nums}
+.proj-main{flex:1}
+.proj-title{font-size:19px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.proj-meta{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.proj-meta span{margin-right:16px}
+.proj-summary{color:var(--sub);font-size:14px;line-height:1.75}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.tag{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(201,166,107,.18);padding:3px 10px;border-radius:12px;font-size:11.5px}
+.tag.g{background:rgba(124,185,124,.08);color:var(--green);border-color:rgba(124,185,124,.18)}
+.tag.b{background:rgba(127,168,201,.08);color:var(--blue);border-color:rgba(127,168,201,.18)}
+.proj-toggle{color:var(--gold);font-size:13px;min-width:60px;text-align:right;padding-top:4px;user-select:none;white-space:nowrap}
+.proj-toggle .arrow{display:inline-block;transition:transform .25s}
+.proj.open .proj-toggle .arrow{transform:rotate(90deg)}
+.proj-body{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.proj.open .proj-body{max-height:1200px}
+.proj-body-inner{padding:0 26px 26px 80px;border-top:1px solid var(--border)}
+.proj-block{padding-top:20px}
+.proj-block h4{color:var(--gold);font-size:13px;letter-spacing:.5px;margin-bottom:10px}
+.proj-block ul{list-style:none}
+.proj-block li{color:var(--sub);font-size:13.5px;padding-left:18px;position:relative;margin-bottom:8px;line-height:1.7}
+.proj-block li::before{content:"→";position:absolute;left:0;color:var(--gold);font-size:12px}
+.proj-block li b{color:var(--text);font-weight:600}
+.outcome{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.ochip{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:8px 14px;font-size:12.5px}
+.ochip .n{color:var(--gold);font-weight:700;font-size:15px}
+.ochip .t{color:var(--sub);margin-left:6px}
+
+/* skills */
+.skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-s);padding:22px}
+.skill-card h3{font-size:14px;color:var(--gold);margin-bottom:14px;letter-spacing:.5px}
+.skill-row{display:flex;gap:12px;margin-bottom:10px;font-size:13px}
+.skill-row .sk{color:var(--muted);min-width:76px}
+.skill-row .sv{color:var(--sub);line-height:1.6}
+.skill-row .sv b{color:var(--text);font-weight:500}
+
+/* contact */
+#contact{text-align:center}
+#contact .big{font-size:32px;font-weight:800;margin-bottom:14px}
+#contact .desc{color:var(--sub);max-width:520px;margin:0 auto 30px}
+.contact-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.clink{
+  display:inline-flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--border);
+  padding:14px 20px;border-radius:12px;font-size:14px;transition:all .2s;
+}
+.clink:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.clink svg{width:18px;height:18px;fill:var(--gold)}
+.clink .cb{text-align:left}
+.clink .cl{display:block;font-size:11px;color:var(--muted)}
+.clink .cv{display:block;font-size:13.5px;color:var(--text)}
+.clink:hover .cv{color:var(--gold)}
+
+footer{padding:32px 0;text-align:center;color:var(--muted);font-size:12.5px}
+footer .gold{color:var(--gold)}
+
+@media(max-width:720px){
+  h1{font-size:40px}
+  .nav-links{position:fixed;top:64px;left:0;right:0;background:var(--bg2);flex-direction:column;gap:0;padding:10px 24px;transform:translateY(-150%);transition:transform .3s;border-bottom:1px solid var(--border)}
+  .nav-links.show{transform:translateY(0)}
+  .nav-links a{padding:12px 0;width:100%;border-bottom:1px solid var(--border)}
+  .nav-links .cta{border:0;padding:12px 0;border-radius:0}
+  .menu-btn{display:block}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:28px}
+  .skills-grid{grid-template-columns:1fr}
+  .proj-top{padding:20px;gap:12px}
+  .proj-body-inner{padding:0 20px 22px}
+  .proj-idx{min-width:24px}
+  .proj-title{font-size:16.5px}
+  .proj-toggle{min-width:44px;font-size:12px}
+  section{padding:56px 0}
+  header{padding:64px 0 48px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-brand">李伟斌<span class="dot">.</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">关于</a>
+      <a href="#experience">经历</a>
+      <a href="#projects">项目</a>
+      <a href="#skills">技能</a>
+      <a href="#contact" class="cta">联系我</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <div class="hero-tag"><span class="bar"></span>SUPPLY CHAIN PRODUCT MANAGER</div>
+    <h1>李伟斌<span class="en">LI WEIBIN</span></h1>
+    <div class="hero-role">供应链产品经理 <span class="hl">·</span> 技术型 PM <span class="hl">·</span> 把事落地</div>
+    <p class="hero-desc">
+      9 年制造业供应链数字化，<b>6 年一线 + 3 年 B 端产品从 0 到 1</b>。主导需求计划、采购协同、MRP、库存优化、仓储物流五模块规划，推动 ERP/MES/WMS/TMS/QMS 五系统集成形成 OTD 数据闭环。有全栈工程背景，能和研发深度对话，也能带团队、做选型、算 ROI——<b>我的标签不是"学得快"，是把事落地。</b>
+    </p>
+    <div class="hero-links">
+      <a href="#projects" class="btn primary">看代表项目 
+        <svg viewBox="0 0 24 24"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>
+      </a>
+      <a href="#contact" class="btn">联系方式</a>
+      <a href="简历.pdf" class="btn">下载简历 PDF</a>
+      <a href="GITHUB_URL" target="_blank" rel="noopener" class="btn">GitHub</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num">9<small>年</small></div><div class="lab">制造业供应链数字化</div></div>
+      <div class="stat"><div class="num">4<small>期</small></div><div class="lab">从 0 到 1 迭代落地</div></div>
+      <div class="stat"><div class="num">5<small>系统</small></div><div class="lab">ERP/MES/WMS/TMS/QMS 集成</div></div>
+      <div class="stat"><div class="num">4<small>指标</small></div><div class="lab">监控·瓶颈·迭代闭环</div></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head"><h2>关于我</h2><span class="en">ABOUT</span><span class="line"></span></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="lead">我是一名扎根制造业供应链的复合型产品经理：既懂业务现场的痛点，也能把方案落进系统里跑起来。</p>
+        <p>在漳州矢崎汽配的 6 年多，我从生产准备、图纸设计、客户审厂、IE 精益改善做起，摸透了订单到交付一线的真实痛点；在精一诚的 3 年，我作为数字化产品经理兼负责人，主导公司供应链数字化从 0 到 1，组建并管理 5 人 IT 团队，对软件选型、外包交付和业务价值全链路负责。</p>
+        <p>我会写 Java、懂数据库与缓存，技术栈从 2017 年的 Spring Cloud Netflix 一路迭代到 2025 年的 AI 原生 RAG——但技术对我不是炫技，是<b>能和研发平等对话、把技术方案变成业务结果的手段</b>。我信奉的做事方式是：先算清楚账（ROI），再小步试点、分批上线、用指标验证，最后沉淀成能复用的能力。</p>
+      </div>
+      <div>
+        <div class="fact"><div class="k">现在</div><div class="v">已离职 · 可即时到岗厦门</div></div>
+        <div class="fact"><div class="k">定位</div><div class="v">供应链产品经理（B 端 / 制造业）</div></div>
+        <div class="fact"><div class="k">语言</div><div class="v">中 / 日 / 英三语</div></div>
+        <div class="fact"><div class="k">教育</div><div class="v">上海财经大学 · 管理科学与工程（在读）</div></div>
+        <div class="fact"><div class="k">兴趣方向</div><div class="v">供应链数字化 · AI 落地 · 数据驱动</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head"><h2>工作经历</h2><span class="en">EXPERIENCE</span><span class="line"></span></div>
+    <div class="tl">
+      <div class="tl-item">
+        <div class="tl-date">2023.11 — 2026.12</div>
+        <div class="tl-role">数字化产品经理（兼数字化负责人）</div>
+        <div class="tl-co">精一诚科技有限公司</div>
+        <ul>
+          <li>主导供应链数字化产品从 0 到 1 规划与四期迭代，定义五模块边界、优先级与版本节奏，对交付和业务价值负责。</li>
+          <li>参与客户审厂体系文件规范约束，将 1,264 份四级体系文件数字化受控落地，转成系统字段与流程规则。</li>
+          <li>对接 6 部门建立需求池与优先级机制，输出 PRD 与原型，组织评审、UAT、灰度上线与验收；编写技术标、组织评标、管控外包交付，<b>管理 5 人 IT 团队</b>。</li>
+          <li>推动金蝶 K3 与 MES/WMS/TMS/QMS 集成打通 OTD 闭环，以指标驾驶舱驱动迭代。</li>
+        </ul>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">2017.02 — 2023.10</div>
+        <div class="tl-role">数字化产品经理</div>
+        <div class="tl-co">漳州矢崎汽配有限公司</div>
+        <ul>
+          <li>以生产准备、图纸设计、客户审厂、IE 精益改善、现场系统维护场景切入业务侧产品化改造，负责物料主数据、供应商协同两类内部系统的产品规划与落地。</li>
+          <li>主导集团级主数据治理与采购协同平台建设，覆盖多基地、多工厂与上百家供应商。</li>
+          <li>对接日系总部与现场 IT，承担中/日/英三语业务规则、技术资料与审核条款对齐。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head"><h2>代表项目</h2><span class="en">SELECTED PROJECTS</span><span class="line"></span></div>
+    <p style="color:var(--muted);font-size:13.5px;margin:-18px 0 28px">10 年挑 4 个拿得出手讲的代表作，覆盖从集团宏观全盘到小微 AI 落地。点击卡片展开细节。</p>
+    <div class="projects">
+
+      <article class="proj" onclick="toggle(this)">
+        <div class="proj-top">
+          <div class="proj-idx">01</div>
+          <div class="proj-main">
+            <div class="proj-title">「衡鉴」供应链指标驾驶舱与 AI 赋能平台</div>
+            <div class="proj-meta"><span>2025.04 — 至今</span><span>精一诚</span><span>数字化产品经理</span></div>
+            <p class="proj-summary">经营数据散落各表、口径不一，异常靠事后发现。定义库存周转、准时交付、计划达成、采购周期、经损五项口径，按「监控→识别瓶颈→驱动迭代」上线；搭 RAG 体系问答，AI 建议待审、人工采纳后入流程，把沉睡的文件资产变成能用起来的能力。</p>
+            <div class="tags">
+              <span class="tag">指标体系</span><span class="tag">BI 驾驶舱</span><span class="tag">RAG</span>
+              <span class="tag b">LangChain</span><span class="tag b">Milvus</span><span class="tag g">AI 落地</span>
+            </div>
+          </div>
+          <div class="proj-toggle">详情 <span class="arrow">›</span></div>
+        </div>
+        <div class="proj-body"><div class="proj-body-inner">
+          <div class="proj-block"><h4>核心职责</h4><ul>
+            <li>定义五项指标口径与计算逻辑，设计驾驶舱与预警规则，输出埋点方案与 UAT，按「数据监控→识别瓶颈→驱动产品迭代」分批上线。</li>
+            <li>RAG pipeline 逐环节做实：切分 → bge Embedding 入 Milvus → 向量召回 + bge-reranker 重排 → 引用溯源；<b>置信度阈值兜底、低置信度转人工复核、AI 建议待审后入流程</b>。</li>
+            <li>Java/Spring Boot 封装 RAG 服务与 LLM 网关（鉴权/限流/审计/多模型切换），Redis 缓存 + ClickHouse 算指标 + Vue3/ECharts 驾驶舱，接企业微信/钉钉机器人，Docker 单机私有化适配小微零算力。</li>
+          </ul></div>
+          <div class="proj-block"><h4>落地成果</h4>
+            <div class="outcome">
+              <div class="ochip"><span class="n">86→63 天</span><span class="t">库存周转</span></div>
+              <div class="ochip"><span class="n">↓31%</span><span class="t">月度质量经损</span></div>
+              <div class="ochip"><span class="n">1264 份</span><span class="t">问答覆盖文件</span></div>
+              <div class="ochip"><span class="n">12→8.5 天</span><span class="t">采购周期</span></div>
+            </div>
+          </div>
+        </div></div>
+      </article>
+
+      <article class="proj" onclick="toggle(this)">
+        <div class="proj-top">
+          <div class="proj-idx">02</div>
+          <div class="proj-main">
+            <div class="proj-title">体系文件数字化落地与供应链五模块 · OTD 全链路打通</div>
+            <div class="proj-meta"><span>2023.11 — 2025.03</span><span>精一诚</span><span>数字化产品经理（兼项目负责人）</span></div>
+            <p class="proj-summary">小微无专职开发，1,264 份体系文件（非从零搭建）纸面管理、审厂缺项，表单全 Excel、K3 与业务两张皮。以客户审厂为约束把文件转成系统规则，以 K3 为底座打通订单→需求计划→采购协同→MRP→库存优化→仓储物流→交付 OTD 全链路。</p>
+            <div class="tags">
+              <span class="tag">金蝶 K3</span><span class="tag">MRP</span><span class="tag">OTD</span>
+              <span class="tag">五系统集成</span><span class="tag b">Vue3+TS</span><span class="tag g">从 0 到 1</span>
+            </div>
+          </div>
+          <div class="proj-toggle">详情 <span class="arrow">›</span></div>
+        </div>
+        <div class="proj-body"><div class="proj-body-inner">
+          <div class="proj-block"><h4>核心职责</h4><ul>
+            <li>以审厂条款统一四级文件编号/版本/受控与审批模板，完成修订、补充、新增、作废（DCN），把体系条款转译成系统字段与流程规则。</li>
+            <li>以 K3 梳理 OTD 全链路，定义 MRP 单据流转、安全库存与补货、齐套校验、交期异常规则；推动 ERP/MES/WMS/TMS/QMS 五系统集成与数据闭环。</li>
+            <li>输出 PRD、原型，组织评审、UAT、分批上线；低代码起步 + Java/Spring Boot 3 定制，MySQL+Redis+RocketMQ+ClickHouse；编写技术标、组织评标、管控外包验收。</li>
+          </ul></div>
+          <div class="proj-block"><h4>落地成果</h4>
+            <div class="outcome">
+              <div class="ochip"><span class="n">3天→4h</span><span class="t">审厂齐套</span></div>
+              <div class="ochip"><span class="n">418/575</span><span class="t">表单上线</span></div>
+              <div class="ochip"><span class="n">74→89%</span><span class="t">OTD</span></div>
+              <div class="ochip"><span class="n">78→92%</span><span class="t">计划达成率</span></div>
+              <div class="ochip"><span class="n">12→8.5天</span><span class="t">采购周期</span></div>
+            </div>
+          </div>
+        </div></div>
+      </article>
+
+      <article class="proj" onclick="toggle(this)">
+        <div class="proj-top">
+          <div class="proj-idx">03</div>
+          <div class="proj-main">
+            <div class="proj-title">集团采购协同与供应商质量风控平台</div>
+            <div class="proj-meta"><span>2019.04 — 2023.10</span><span>漳州矢崎</span><span>数字化产品负责人</span></div>
+            <p class="proj-summary">180+ 供应商的审厂、来料异常、8D 整改靠邮件+Excel，无前置预警，不满足新能源客户批次追溯与 PPAP 硬要求（拿单资质）。定端到端架构，规则引擎把审核条款转成可配置流程，接 SPC 检测、AHP 分级联动采购准入与份额，分 3 期上线。</p>
+            <div class="tags">
+              <span class="tag">采购协同 SRM</span><span class="tag">Drools</span><span class="tag">SPC</span>
+              <span class="tag">AHP 评分</span><span class="tag b">知识图谱</span><span class="tag g">IATF 16949</span>
+            </div>
+          </div>
+          <div class="proj-toggle">详情 <span class="arrow">›</span></div>
+        </div>
+        <div class="proj-body"><div class="proj-body-inner">
+          <div class="proj-block"><h4>核心职责</h4><ul>
+            <li>把客户审核条款、8D/CAPA、IATF 16949 转成业务方可自助配置的流程与状态机，阈值自助调整、不改代码，分 3 期灰度上线。</li>
+            <li>2019 迁 Spring Cloud Alibaba（Nacos/Sentinel/Gateway/Seata/SkyWalking）+ RocketMQ；Drools 规则引擎、Python SPC、Neo4j「缺陷—工序—供应商—批次」图谱、AHP 评分模型联动采购准入与份额。</li>
+            <li>2021 升级：Vue2 试点升 Vue3 + Element Plus、容器迁 K8s、MySQL 引 ShardingSphere、Redis 二级缓存；对接 QMS/ERP/MES 数据闭环。</li>
+          </ul></div>
+          <div class="proj-block"><h4>落地成果</h4>
+            <div class="outcome">
+              <div class="ochip"><span class="n">180+ 家</span><span class="t">供应商准入分级</span></div>
+              <div class="ochip"><span class="n">6.5→2.3 天</span><span class="t">异常闭环</span></div>
+              <div class="ochip"><span class="n">95%</span><span class="t">批次追溯覆盖</span></div>
+            </div>
+          </div>
+        </div></div>
+      </article>
+
+      <article class="proj" onclick="toggle(this)">
+        <div class="proj-top">
+          <div class="proj-idx">04</div>
+          <div class="proj-main">
+            <div class="proj-title">集团级供应链主数据治理与工程图文档智能解析平台</div>
+            <div class="proj-meta"><span>2017.06 — 2019.03</span><span>漳州矢崎</span><span>数字化产品负责人</span></div>
+            <p class="proj-summary">集团 3 基地三语图纸与物料/BOM 主数据割裂，调图 25 分钟、ECN 漏改致错料，需求计划与 MRP 无从落地。主导统一物料/图纸/版本三轨编码，OCR + 规则抽取多语种字段、低置信度人工复核，经 API 网关打通 ERP/MES，做统一数据底座。</p>
+            <div class="tags">
+              <span class="tag">主数据治理</span><span class="tag">OCR</span><span class="tag">三轨编码</span>
+              <span class="tag b">Spring Cloud Netflix</span><span class="tag b">Vue2</span><span class="tag g">技术选型</span>
+            </div>
+          </div>
+          <div class="proj-toggle">详情 <span class="arrow">›</span></div>
+        </div>
+        <div class="proj-body"><div class="proj-body-inner">
+          <div class="proj-block"><h4>核心职责</h4><ul>
+            <li>定义物料/图纸/版本三轨编码与字段字典，输出 PRD、接口契约与 UAT 用例，组织业务评审与培训，试点后多基地推广。</li>
+            <li>2017 用 Java/Spring Boot + Spring Cloud Netflix（Eureka/Hystrix/Zuul）+ Vue2 + RabbitMQ；OCR + 版式模板 + 规则/词典/CRF 抽取多语种字段，低置信度进人工复核。</li>
+            <li>MySQL 主从 + Redis 缓存 + ES 全文 + 相似图检索，factory_id 行级隔离做多基地边界，Docker + Jenkins 灰度。</li>
+          </ul></div>
+          <div class="proj-block"><h4>落地成果</h4>
+            <div class="outcome">
+              <div class="ochip"><span class="n">3 基地</span><span class="t">覆盖</span></div>
+              <div class="ochip"><span class="n">1.2万+</span><span class="t">零件号</span></div>
+              <div class="ochip"><span class="n">8000 份</span><span class="t">图纸入库</span></div>
+              <div class="ochip"><span class="n">25→3 分钟</span><span class="t">跨厂调图</span></div>
+              <div class="ochip"><span class="n">98%</span><span class="t">三语一致率</span></div>
+            </div>
+          </div>
+        </div></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head"><h2>技能栈</h2><span class="en">SKILLS</span><span class="line"></span></div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>供应链产品</h3>
+        <div class="skill-row"><span class="sk">规划</span><span class="sv">需求计划 / S&amp;OP、采购协同 <b>SRM</b>、生产物料 <b>MRP</b>、安全库存与补货、齐套校验、库存优化、仓储物流 WMS·TMS、OTD 全流程</span></div>
+        <div class="skill-row"><span class="sk">方法</span><span class="sv"><b>Axure / Visio / XMind</b>、需求池与优先级、PRD / 原型 / 接口契约、UAT 用例、灰度上线、验收与迭代复盘</span></div>
+        <div class="skill-row"><span class="sk">系统</span><span class="sv">金蝶 K3（落地）、SAP / Oracle（模块逻辑对标）、用友 / 富勒（了解）、SQL / Excel / BI、ClickHouse</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>全栈技术</h3>
+        <div class="skill-row"><span class="sk">后端</span><span class="sv"><b>Java</b> / Spring Boot / Spring Cloud（Nacos·Sentinel·Seata·Gateway·Hystrix·Zuul）</span></div>
+        <div class="skill-row"><span class="sk">前端</span><span class="sv"><b>Vue2 → Vue3 + TypeScript</b>、Element UI/Plus、ECharts、H5/PDA 扫码端</span></div>
+        <div class="skill-row"><span class="sk">数据</span><span class="sv">MySQL、Redis、RabbitMQ / RocketMQ、Elasticsearch、ClickHouse、Milvus、Neo4j、Drools</span></div>
+        <div class="skill-row"><span class="sk">AI / DevOps</span><span class="sv">RAG（LangChain·bge·bge-reranker）、OCR + 版式分析；Docker / K8s / Jenkins、Linux、Git</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>质量与体系</h3>
+        <div class="skill-row"><span class="sk">标准</span><span class="sv">IATF 16949、VDA 6.3、APQP / PPAP / FMEA / MSA / SPC、8D / CAPA、ISO 9001 / 14001 / 45001</span></div>
+        <div class="skill-row"><span class="sk">文件</span><span class="sv">四级体系文件（3/36/648/575）受控管理、DCN 变更、受控电子发布与旧版回收、体系文件数字化落地</span></div>
+        <div class="skill-row"><span class="sk">语言</span><span class="sv">中 / 日 / 英三语，可读写日文工程图纸与技术资料</span></div>
+      </div>
+      <div class="skill-card">
+        <h3>项目管理</h3>
+        <div class="skill-row"><span class="sk">甲方管控</span><span class="sv">技术标与需求说明书、选型评标、预算编制、<b>ROI 投入产出测算</b>、风险台账分级、外包交付质量与验收</span></div>
+        <div class="skill-row"><span class="sk">推进</span><span class="sv">跨部门（计划 / 采购 / 生产 / 仓储 / 财务 / IT）推动，5 人 IT 团队管理</span></div>
+        <div class="skill-row"><span class="sk">教育</span><span class="sv">上海财经大学 · 管理科学与工程（人工智能与数字化管理）· 硕士在读；福农大东方学院 · 日语 | 计算机科学与技术 · 本科</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="big">聊聊供应链数字化？</h2>
+    <p class="desc">我在看供应链产品经理 / 制造业数字化相关机会，厦门优先。欢迎通过下面任一方式联系，简历 PDF 和项目细节都可以发你。</p>
+    <div class="contact-links">
+      <a href="tel:13606987261" class="clink">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        <span class="cb"><span class="cl">手机</span><span class="cv">13606987261</span></span>
+      </a>
+      <a href="mailto:382488114@qq.com" class="clink">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        <span class="cb"><span class="cl">邮箱</span><span class="cv">382488114@qq.com</span></span>
+      </a>
+      <a href="GITHUB_URL" target="_blank" rel="noopener" class="clink">
+        <svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.9 18.3 5.2 18.3 5.2c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3z"/></svg>
+        <span class="cb"><span class="cl">代码与项目</span><span class="cv">GitHub</span></span>
+      </a>
+      <a href="简历.pdf" class="clink">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+        <span class="cb"><span class="cl">完整履历</span><span class="cv">简历 PDF</span></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span class="gold">李伟斌</span> · 供应链产品经理 · 把事落地的复合型 PM
+</footer>
+
+<script>
+function toggle(el){el.classList.toggle('open')}
+document.getElementById('menuBtn').addEventListener('click',function(){
+  document.getElementById('navLinks').classList.toggle('show');
+});
+document.querySelectorAll('.nav-links a').forEach(function(a){
+  a.addEventListener('click',function(){document.getElementById('navLinks').classList.remove('show')});
+});
+</script>
+</body>
+</html>
