@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系统演示 · 李伟斌</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> <span id="sysName">系统演示</span> <small id="sysEn"></small></div>
+  <div class="acts">
+    <a href="index.html">系统总览</a>
+    <a href="../index.html">个人主页</a>
+    <span class="avatar">李</span>
+  </div>
+</div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+/* ============ 系统演示数据 ============ */
+const S = {
+  erp:{ name:'ERP 企业资源计划', en:'ERP', icon:'E', color:'#c9a66b',
+    menu:['总览','销售订单','采购入库','库存台账','财务对账','供应商'],
+    stats:[
+      {lb:'今日销售订单',vl:'128',dt:'较昨日 +12%',cls:'c1',up:true},
+      {lb:'待采购入库',vl:'36',dt:'金额 ¥82.4万',cls:'c4'},
+      {lb:'库存总额',vl:'1,286',dt:'万元',cls:'c2'},
+      {lb:'本月应收',vl:'458',dt:'万元',cls:'c3',up:true},
+    ],
+    chart:{title:'近 6 月采购/销售趋势',months:['7月','8月','9月','10月','11月','12月'],a:[62,70,66,78,85,92],b:[55,61,58,69,74,88],la:'采购额',lb:'销售额'},
+    table:{title:'销售订单列表',cols:['订单号','客户','物料','数量','金额','交期','状态'],rows:[
+      ['SO-20261208-012','厦门新能源','电芯模组A','2,400','￥86,400','12-15','<span class="tag blue">已确认</span>'],
+      ['SO-20261208-009','漳州精密制造','连接器B','5,600','￥39,200','12-18','<span class="tag green">已发货</span>'],
+      ['SO-20261207-031','深圳储能科技','线束总成C','1,200','￥72,000','12-20','<span class="tag orange">生产中</span>'],
+      ['SO-20261207-018','泉州汽车部件','护套D','8,000','￥24,000','12-22','<span class="tag blue">已确认</span>'],
+      ['SO-20261206-045','福州电子','端子E','12,000','￥18,600','12-25','<span class="tag gray">待审核</span>'],
+      ['SO-20261206-022','东莞智造','PACK组件F','680','￥115,600','12-28','<span class="tag green">已发货</span>'],
+    ]},
+  },
+  mes:{ name:'MES 生产执行', en:'MES', icon:'M', color:'#7fa8c9',
+    menu:['生产看板','工单管理','排产甘特','报工 OEE','质量追溯','设备管理'],
+    stats:[
+      {lb:'今日工单',vl:'42',dt:'进行中 18',cls:'c1'},
+      {lb:'产线 OEE',vl:'86.5',dt:'% 较上周 +3.2',cls:'c3',up:true},
+      {lb:'计划达成率',vl:'92',dt:'% 目标 92',cls:'c2',up:true},
+      {lb:'在制数量',vl:'3,260',dt:'件',cls:'c4'},
+    ],
+    kanban:true,
+    table:{title:'工单执行明细',cols:['工单号','产品','产线','计划数','完成数','进度','状态'],rows:[
+      ['WO-1208-01','电芯模组A','L1线','2,400','1,860','<div class="prog"><i style="width:77%"></i></div>','<span class="tag orange">生产中</span>'],
+      ['WO-1208-02','连接器B','L2线','5,600','5,600','<div class="prog"><i style="width:100%;background:#16a34a"></i></div>','<span class="tag green">已完工</span>'],
+      ['WO-1208-03','线束总成C','L3线','1,200','420','<div class="prog"><i style="width:35%"></i></div>','<span class="tag blue">已派工</span>'],
+      ['WO-1208-04','护套D','L2线','8,000','6,240','<div class="prog"><i style="width:78%"></i></div>','<span class="tag orange">生产中</span>'],
+    ]},
+  },
+  wms:{ name:'WMS 仓储管理', en:'WMS', icon:'W', color:'#7cb97c',
+    menu:['库存总览','库位管理','收货入库','拣货出库','盘点管理','批次追溯'],
+    stats:[
+      {lb:'库存 SKU',vl:'2,847',dt:'种',cls:'c1'},
+      {lb:'库位使用率',vl:'78',dt:'%',cls:'c2'},
+      {lb:'今日入库',vl:'156',dt:'笔',cls:'c3'},
+      {lb:'临期预警',vl:'12',dt:'批次需处理',cls:'c4'},
+    ],
+    chart:{title:'各仓库库存分布',months:['原料仓','半成品','成品仓','良品仓','不良仓','外协仓'],a:[820,640,910,420,85,310],b:[0,0,0,0,0,0],la:'库存量',lb:''},
+    table:{title:'库存台账',cols:['物料编码','物料名称','仓库','库位','批次','数量','状态'],rows:[
+      ['RM-A1024','电芯 21700','原料仓','A-01-03','B2411','12,000','<span class="tag green">正常</span>'],
+      ['SF-B0312','线束总成','半成品仓','B-02-11','B2412','3,260','<span class="tag green">正常</span>'],
+      ['FG-C0088','PACK 模组','成品仓','C-01-05','B2412','680','<span class="tag blue">待出库</span>'],
+      ['RM-D0561','连接器','原料仓','A-03-08','B2410','8,400','<span class="tag orange">临期</span>'],
+      ['NG-E0012','不良端子','不良仓','E-01-01','B2409','120','<span class="tag red">待处理</span>'],
+    ]},
+  },
+  tms:{ name:'TMS 运输管理', en:'TMS', icon:'T', color:'#c99a6b',
+    menu:['运输看板','运单管理','承运商','在途跟踪','运费结算'],
+    stats:[
+      {lb:'今日运单',vl:'86',dt:'单',cls:'c1'},
+      {lb:'在途车辆',vl:'24',dt:'辆',cls:'c2'},
+      {lb:'准时交付率',vl:'89',dt:'% 目标 89',cls:'c3',up:true},
+      {lb:'待结算运费',vl:'18.6',dt:'万元',cls:'c4'},
+    ],
+    chart:{title:'近 6 月发运量',months:['7月','8月','9月','10月','11月','12月'],a:[420,465,510,540,580,620],b:[0,0,0,0,0,0],la:'发运单量',lb:''},
+    table:{title:'运单跟踪',cols:['运单号','承运商','目的地','货物','发运时间','状态'],rows:[
+      ['TN-1208-001','顺丰供应链','厦门','电芯模组','12-08 08:20','<span class="tag blue">在途</span>'],
+      ['TN-1208-002','德邦物流','深圳','PACK 组件','12-08 09:15','<span class="tag green">已签收</span>'],
+      ['TN-1208-003','京东物流','泉州','连接器','12-08 10:40','<span class="tag orange">待发运</span>'],
+      ['TN-1207-088','安能物流','福州','线束总成','12-07 16:30','<span class="tag green">已签收</span>'],
+      ['TN-1207-076','顺丰供应链','漳州','护套','12-07 14:10','<span class="tag blue">在途</span>'],
+    ]},
+  },
+  qms:{ name:'QMS 质量管理', en:'QMS', icon:'Q', color:'#b98cc9',
+    menu:['质量看板','来料检验','不合格品','8D 报告','CAPA 整改','供应商质量'],
+    stats:[
+      {lb:'今日来料检验',vl:'48',dt:'批次',cls:'c1'},
+      {lb:'一次合格率',vl:'96.8',dt:'%',cls:'c3',up:true},
+      {lb:'开放 8D',vl:'7',dt:'件',cls:'c4'},
+      {lb:'质量经损',vl:'29',dt:'万元 较基线 -31%',cls:'c2',up:true},
+    ],
+    flow:{title:'8D / CAPA 质量闭环',steps:[['来料检验','发现异常'],['不合格登记','锁定批次'],['根因分析','5Why / 鱼骨'],['8D 报告','临时+永久对策'],['整改验证','效果确认'],['供应商画像','分级准入']]},
+    table:{title:'质量异常与 8D 跟踪',cols:['异常编号','物料','类型','责任部门','根因','状态'],rows:[
+      ['NC-2412-018','电芯模组A','外观不良','质量部','来料混料','<span class="tag orange">8D 整改中</span>'],
+      ['NC-2412-015','连接器B','尺寸超差','供应商','模具磨损','<span class="tag green">已闭环</span>'],
+      ['NC-2412-011','线束总成C','导通不良','生产部','压接工艺','<span class="tag blue">分析中</span>'],
+      ['NC-2411-092','护套D','色差','供应商','批次色差','<span class="tag green">已闭环</span>'],
+    ]},
+  },
+};
+
+/* 其余系统轻量定义 */
+const S2 = {
+  srm:{ name:'SRM 供应商协同', en:'SRM', icon:'S', color:'#8ab4c9', menu:[' Supplier Hub','供应商准入','寻源比价','合同管理','采购协同','绩效考核'],
+    stats:[{lb:'注册供应商',vl:'186',dt:'家',cls:'c1'},{lb:'合格供应商',vl:'124',dt:'家',cls:'c3'},{lb:'在途寻源',vl:'9',dt:'项',cls:'c2'},{lb:'本年采购额',vl:'3,860',dt:'万元',cls:'c4'}],
+    table:{title:'供应商准入与分级',cols:['供应商','主营','准入评分','等级','合作状态'],rows:[
+      ['厦门XX金属','结构件','92','<span class="tag green">A 级</span>','<span class="tag green">合格</span>'],
+      ['漳州XX电子','连接器','86','<span class="tag blue">B 级</span>','<span class="tag green">合格</span>'],
+      ['深圳XX科技','电芯','78','<span class="tag blue">B 级</span>','<span class="tag orange">观察</span>'],
+      ['东莞XX塑胶','护套','65','<span class="tag orange">C 级</span>','<span class="tag orange">整改中</span>'],
+    ]},
+  },
+  oa:{ name:'OA 协同办公', en:'OA', icon:'O', color:'#9aa7c9', menu:['工作台','待办流程','表单中心','文件审批','公告通知'],
+    stats:[{lb:'待我审批',vl:'12',dt:'条',cls:'c1'},{lb:'今日流程',vl:'48',dt:'条',cls:'c2'},{lb:'体系文件',vl:'1264',dt:'份在线',cls:'c3'},{lb:'电子表单',vl:'575',dt:'份',cls:'c4'}],
+    table:{title:'待办审批流程',cols:['流程标题','发起人','类型','提交时间','状态'],rows:[
+      ['文件变更申请 JY-QP-BA-01','何玉生','文件审批','12-08 09:20','<span class="tag orange">待审批</span>'],
+      ['供应商准入 - 厦门XX','吴凯','采购流程','12-08 10:05','<span class="tag orange">待审批</span>'],
+      ['8D 报告 NC-2412-018','质量部','质量流程','12-08 11:30','<span class="tag blue">审批中</span>'],
+      ['模具采购申请','生技部','费用审批','12-07 16:40','<span class="tag green">已通过</span>'],
+    ]},
+  },
+  plm:{ name:'PLM 产品生命周期', en:'PLM', icon:'P', color:'#c98a9a', menu:['产品总览','BOM 管理','物料主数据','变更管控','文档中心'],
+    stats:[{lb:'在产品型',vl:'68',dt:'个',cls:'c1'},{lb:'BOM 版本',vl:'214',dt:'个',cls:'c2'},{lb:'物料主数据',vl:'2,847',dt:'条',cls:'c3'},{lb:'本月变更',vl:'16',dt:'次',cls:'c4'}],
+    table:{title:'产品 BOM 与主数据',cols:['产品编码','产品名称','BOM 版本','物料层级','状态'],rows:[
+      ['P-A1024','电芯模组 A','V3.2','4 层','<span class="tag green">量产</span>'],
+      ['P-B0312','高压线束 B','V2.1','5 层','<span class="tag green">量产</span>'],
+      ['P-C0088','PACK 组件 C','V1.4','6 层','<span class="tag blue">试产</span>'],
+      ['P-D0561','连接器 D','V2.0','3 层','<span class="tag orange">设计中</span>'],
+    ]},
+  },
+  wbs:{ name:'WBS 项目工作分解', en:'WBS', icon:'B', color:'#8ac9a0', menu:['项目总览','工作分解','任务看板','进度跟踪','里程碑'],
+    stats:[{lb:'进行中项目',vl:'8',dt:'个',cls:'c1'},{lb:'任务总数',vl:'246',dt:'项',cls:'c2'},{lb:'按期完成',vl:'91',dt:'%',cls:'c3',up:true},{lb:'风险项',vl:'5',dt:'个',cls:'c4'}],
+    kanban:true,
+    table:{title:'项目任务分解',cols:['任务','所属项目','负责人','进度','状态'],rows:[
+      ['表单电子化 - 质量模块','通脉（数字化）','李伟斌','<div class="prog"><i style="width:100%;background:#16a34a"></i></div>','<span class="tag green">完成</span>'],
+      ['MES 接口集成','通脉（数字化）','外包团队','<div class="prog"><i style="width:72%"></i></div>','<span class="tag orange">进行中</span>'],
+      ['RAG 知识库构建','衡鉴（AI）','李伟斌','<div class="prog"><i style="width:85%"></i></div>','<span class="tag orange">进行中</span>'],
+      ['三标换证审核','筑基（体系）','刘德筠','<div class="prog"><i style="width:100%;background:#16a34a"></i></div>','<span class="tag green">完成</span>'],
+    ]},
+  },
+  gateway:{ name:'中台数据枢纽', en:'DATA HUB', icon:'G', color:'#c9a66b', menu:['系统总览','服务注册','健康探测','数据汇聚','接口网关'],
+    stats:[{lb:'接入系统',vl:'12',dt:'套',cls:'c1'},{lb:'在线服务',vl:'11',dt:'个',cls:'c3'},{lb:'今日调用',vl:'18.6',dt:'万次',cls:'c2'},{lb:'平均响应',vl:'128',dt:'ms',cls:'c4'}],
+    flow:{title:'五系统集成 · 数据闭环',steps:[['ERP','订单/采购'],['MES','生产/报工'],['WMS','库存/库位'],['TMS','发运/在途'],['QMS','质量/8D']]},
+    table:{title:'服务注册与健康探测',cols:['系统','服务名','端口','状态','响应'],rows:[
+      ['ERP','jshERP-boot','9999','<span class="tag green">● 在线</span>','86ms'],
+      ['MES','mes-max','8080','<span class="tag green">● 在线</span>','112ms'],
+      ['WMS','ruoyi-wms','8085','<span class="tag green">● 在线</span>','94ms'],
+      ['QMS','qms-service','8600','<span class="tag green">● 在线</span>','76ms'],
+      ['事件总线','integration-bus','8400','<span class="tag green">● 在线</span>','68ms'],
+    ]},
+  },
+  bus:{ name:'事件总线 · 链路追踪', en:'EVENT BUS', icon:'X', color:'#7fa8c9', menu:['事件监控','消息流','链路追踪','主题管理','消费者组'],
+    stats:[{lb:'今日事件',vl:'42.8',dt:'万条',cls:'c1'},{lb:'活跃主题',vl:'18',dt:'个',cls:'c2'},{lb:'消费者组',vl:'26',dt:'个',cls:'c3'},{lb:'堆积消息',vl:'0',dt:'条',cls:'c4'}],
+    chart:{title:'事件吞吐趋势',months:['08:00','10:00','12:00','14:00','16:00','18:00'],a:[3200,4800,3900,5200,6100,4400],b:[0,0,0,0,0,0],la:'事件量/分',lb:''},
+    table:{title:'最近事件消息',cols:['事件ID','主题','来源系统','时间','状态'],rows:[
+      ['EVT-88231','order.created','ERP','12-08 14:22:08','<span class="tag green">已消费</span>'],
+      ['EVT-88230','production.reported','MES','12-08 14:21:56','<span class="tag green">已消费</span>'],
+      ['EVT-88229','inventory.changed','WMS','12-08 14:21:41','<span class="tag green">已消费</span>'],
+      ['EVT-88228','quality.nc.created','QMS','12-08 14:20:33','<span class="tag blue">处理中</span>'],
+    ]},
+  },
+};
+Object.assign(S, S2);
+
+/* 衡鉴 AI 单独定义（含问答） */
+S.dashboard = { name:'衡鉴 AI 指标驾驶舱', en:'HENGJIAN · AI HUB', icon:'衡', color:'#d8b980',
+  menu:['指标驾驶舱','体系文件问答','知识库管理','ROI 分析'],
+  ai:true,
+  stats:[
+    {lb:'库存周转天数',vl:'63',dt:'天 较基线 -27%',cls:'c3',up:true},
+    {lb:'订单准时交付率',vl:'89',dt:'% 较基线 +15pt',cls:'c1',up:true},
+    {lb:'计划达成率',vl:'92',dt:'% 较基线 +14pt',cls:'c2',up:true},
+    {lb:'采购周期',vl:'8.5',dt:'天 较基线 -29%',cls:'c4',up:true},
+  ],
+};
+
+/* ============ 渲染 ============ */
+const params = new URLSearchParams(location.search);
+let sysId = params.get('sys') || 'dashboard';
+if(!S[sysId]) sysId='dashboard';
+let cur = S[sysId];
+document.getElementById('sysName').textContent = cur.name;
+document.getElementById('sysEn').textContent = cur.en;
+document.title = cur.name + ' · 系统演示 · 李伟斌';
+
+function renderSidebar(){
+  document.getElementById('sidebar').innerHTML =
+    '<div class="grp">功能模块</div>' +
+    cur.menu.map((m,i)=>`<a class="${i===0?'active':''}" onclick="nav(this)">${m}</a>`).join('') +
+    '<div class="grp">演示说明</div>' +
+    '<a onclick="alert(\'前端演示版：数据为模拟样例，交互逻辑与真实系统一致。\')">关于本演示</a>';
+}
+function nav(el){ document.querySelectorAll('.sidebar a').forEach(a=>a.classList.remove('active')); el.classList.add('active'); }
+
+function statsHtml(){ return cur.stats.map(s=>`<div class="stat ${s.cls}"><div class="lb">${s.lb}</div><div class="vl">${s.vl}${s.dt&&s.dt.indexOf('%')>=0?'':''}<small></small></div><div class="dt ${s.up?'up':''}">${s.dt}</div></div>`).join(''); }
+function tableHtml(t){ return `<div class="panel"><h3>${t.title}<span class="more">查看全部 →</span></h3><div style="overflow-x:auto"><table><thead><tr>${t.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`; }
+function chartHtml(c){
+  const arr = c.b.some(x=>x>0)?c.b:[0], max=Math.max(...c.a,...arr);
+  const bars = c.a.map((v,i)=>{
+    const h=v/max*140+16, h2=arr[i]/max*140+16;
+    return `<div class="col"><div class="vt">${v}</div><div class="bar" style="height:${h}px"></div><div class="m">${c.months[i]}</div></div>`;
+  }).join('');
+  return `<div class="panel"><h3>${c.title}</h3><div class="chart">${bars}</div></div>`;
+}
+function flowHtml(f){
+  return `<div class="panel"><h3>${f.title}</h3><div class="flow">${f.steps.map((s,i)=>`${i>0?'<span class="arrow">→</span>':''}<div class="step"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div></div>`;
+}
+function kanbanHtml(){
+  const cols=[['待派工',['WO-1208-03 线束总成','WO-1208-06 端子E']],['生产中',['WO-1208-01 电芯模组A','WO-1208-04 护套D']],['待检验',['WO-1208-02 连接器B']],['已完工',['WO-1207-11 PACK组件']]];
+  return `<div class="panel"><h3>工单看板</h3><div class="kanban">${cols.map(c=>`<div class="col"><h4>${c[0]}<span>${c[1].length}</span></h4>${c[1].map(t=>`<div class="task"><b>${t}</b><div class="meta"><span>今日</span><span>8h</span></div></div>`).join('')}</div>`).join('')}</div></div>`;
+}
+
+function dashboardHtml(){
+  const KB=[
+    {kw:['库存','周转'],a:'库存周转天数从 86 天降到 63 天（降幅 26.7%）。主要动作：MRP 齐套校验减少呆滞、安全库存动态补货、ABC 分类管理。',src:'指标驾驶舱 · 项目成效数据'},
+    {kw:['准时','交付','OTD'],a:'订单准时交付率从 74% 提升到 89%（+15pt）。关键：交期异常规则前置预警、瓶颈工序看板、发运异常 48h→8h 响应。',src:'指标驾驶舱 · 项目成效数据'},
+    {kw:['计划','达成'],a:'计划达成率从 78% 提升到 92%（+14pt）。抓手是 MRP 单据状态流转标准化 + 齐套校验 + 计划复盘机制。',src:'指标驾驶舱 · 项目成效数据'},
+    {kw:['采购周期'],a:'采购周期从 12 天压缩到 8.5 天（-29%）。通过 SRM 采购协同、供应商分级与 AHP 准入评分、合同电子化缩短寻源审批。',src:'指标驾驶舱 · 项目成效数据'},
+    {kw:['质量','经损'],a:'月度质量经损从 42 万降到 29 万（-31%）。依托 QMS 来料检验→异常→8D/CAPA 闭环，异常闭环时长 6.5 天→2.3 天。',src:'指标驾驶舱 · 项目成效数据'},
+    {kw:['认证','三标','ISO'],a:'公司通过三标认证：ISO 9001 质量管理（2025版）、ISO 14001 环境管理（2024版）、ISO 45001 职业健康安全（2024版）。',src:'体系文件台账.md · 二、认证资质'},
+    {kw:['管理者代表'],a:'公司设有管理者代表（企业管理部委派）、员工代表与总经理三职，2024-06-24 发布正式任命决定，明确体系建立、实施与保持职责。（演示版隐去真实姓名）',src:'管理者代表和员工代表的任命.docx'},
+    {kw:['文件','几阶','架构'],a:'管理体系文件分四阶：一阶管理手册（3）、二阶程序文件（36）、三阶管理办法（648）、四阶表单（575），共 1264 份。',src:'JY-QP-BA-01 文件控制程序 / 体系文件台账.md'},
+    {kw:['采购控制程序'],a:'《采购控制程序》(JY-QP-BD-01)：控制采购过程，货比三家，新供应商经评估列入《合格供应商手册》，采购单价由副总/总经理核准。',src:'JY-QP-BD-01 采购控制程序.xlsx'},
+    {kw:['内审','内部审核'],a:'内部审核每年最少两次、间隔不大于 6 个月。不符合分严重/一般/轻微三级，年度覆盖质量/环境/职业健康安全所有条款。',src:'JY-QP-BA-04 内部审核控制程序.xlsx'},
+    {kw:['衡鉴','三大','子应用'],a:'「衡鉴」三大子应用：知典（体系文件 RAG 问答）、明察（质量异常智能预警）、洞见（经营数据洞察驾驶舱）。',src:'项目叙事主线.md · 项目四'},
+    {kw:['ROI','回本','收益'],a:'四个数字化项目静态回本 5–14 个月，3 年 ROI 2.3–3.2 倍。驾驶舱项目投入约 12 万，首年收益约 32 万，回本约 5 个月。',src:'指标驾驶舱 · 项目成效数据'},
+  ];
+  function ans(q){
+    let best=null,score=0;
+    KB.forEach(k=>{let s=0;k.kw.forEach(w=>{if(q.toLowerCase().includes(w.toLowerCase()))s++});if(s>score){score=s;best=k}});
+    if(best)return best;
+    return {a:'我可以回答五项指标、三标认证、四级文件架构、管理者代表、采购控制程序、内审频率、衡鉴AI等问题。试试下面的快捷问题。',src:''};
+  }
+  window.hjAsk=function(){
+    const q=document.getElementById('hjq').value.trim();if(!q)return;
+    const box=document.getElementById('hjmsgs');
+    box.insertAdjacentHTML('beforeend',`<div class="msg me">${q}</div>`);
+    document.getElementById('hjq').value='';
+    const r=ans(q);
+    box.insertAdjacentHTML('beforeend',`<div class="msg bot">${r.a}${r.src?`<span class="src">📄 来源：${r.src}</span>`:''}</div>`);
+    box.scrollTop=box.scrollHeight;
+  };
+  window.hjQuick=function(t){document.getElementById('hjq').value=t;hjAsk()};
+  return `
+  <div class="demo-tip">💡 这是「衡鉴」AI 质量数智中枢的核心演示：五项指标全部达标，体系文件知识库问答可带来源引用。（演示版为本地规则检索，模拟 RAG 召回效果）</div>
+  <div class="stats">${statsHtml()}</div>
+  <div class="panel"><h3>五项核心指标 · 改善前后对比</h3><div class="flow">
+    <div class="step"><b>库存周转</b><span>86 → 63 天</span></div><span class="arrow">·</span>
+    <div class="step"><b>准时交付</b><span>74% → 89%</span></div><span class="arrow">·</span>
+    <div class="step"><b>计划达成</b><span>78% → 92%</span></div><span class="arrow">·</span>
+    <div class="step"><b>采购周期</b><span>12 → 8.5 天</span></div><span class="arrow">·</span>
+    <div class="step"><b>质量经损</b><span>42 → 29 万</span></div>
+  </div></div>
+  <div class="panel"><h3>🤖 衡鉴 · 体系文件智能问答</h3>
+    <div class="chatbox" id="hjmsgs"><div class="msg bot">你好，我是衡鉴助理。我接入了精一诚 1264 份体系文件的知识库，可以回答公司体系、程序文件、认证、指标等问题，答案带来源引用。</div></div>
+    <div class="inputbar"><input id="hjq" placeholder="试试：管理者代表是谁？内部审核多久一次？" onkeydown="if(event.key==='Enter')hjAsk()"><button onclick="hjAsk()">提问</button></div>
+    <div class="quick">
+      <button onclick="hjQuick('公司有哪些认证')">三标认证</button>
+      <button onclick="hjQuick('体系文件分几阶')">四级文件架构</button>
+      <button onclick="hjQuick('管理者代表是谁')">管理者代表</button>
+      <button onclick="hjQuick('内部审核多久一次')">内审频率</button>
+      <button onclick="hjQuick('采购控制程序讲什么')">采购控制程序</button>
+      <button onclick="hjQuick('ROI 回本多久')">ROI</button>
+    </div>
+  </div>`;
+}
+
+function render(){
+  renderSidebar();
+  let body = `<div class="page-head"><div><div class="crumb"><a href="index.html">系统总览</a> / ${cur.name}</div><h2>${cur.name}<span class="badge-demo">演示版</span></h2><div class="sub">${cur.en} · 数据为模拟样例，交互逻辑与真实系统一致</div></div></div>`;
+  body += `<div class="demo-tip">📌 前端交互演示：界面、数据、流程与真实系统一致，为公网访问采用模拟数据。完整技术方案见<a href="../index.html#projects" style="color:#0284c7"> 个人主页案例</a>。</div>`;
+  if(cur.ai){ body += dashboardHtml(); }
+  else{
+    body += `<div class="stats">${statsHtml()}</div>`;
+    if(cur.chart) body += chartHtml(cur.chart);
+    if(cur.flow) body += flowHtml(cur.flow);
+    if(cur.kanban) body += kanbanHtml();
+    if(cur.table) body += tableHtml(cur.table);
+  }
+  document.getElementById('main').innerHTML = body;
+}
+render();
+</script>
+</body>
+</html>

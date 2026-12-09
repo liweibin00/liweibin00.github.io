@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系统架构与技术选型详解 — 李伟斌 · 技术型供应链产品经理</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/arch.css">
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <a href="index.html" class="back-link"><span class="arw">←</span> 返回主页</a>
+  <div class="brand">李伟斌 <span>/ 系统架构详解</span></div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">TECHNICAL ARCHITECTURE DEEP DIVE · 2026</div>
+  <h1>系统架构与技术选型详解</h1>
+  <p class="oneline">四个代表作的系统设计底稿：从分层架构、核心数据流，到技术选型的取舍（ADR）、数据模型、接口契约与非功能设计。<b>不仅讲"做了什么"，更讲清"为什么这么设计、备选是什么、如何验证"</b>——技术型产品经理的完整思考链。</p>
+  <div class="meta-row">
+    <span><b>视角</b>　主导架构选型 + 核心模块设计</span>
+    <span><b>跨度</b>　2017 — 至今（约 9 年 · 4 个代表作）</span>
+    <span><b>主线</b>　技术选型随业务规模与时代演进</span>
+  </div>
+  <div class="tags">
+    <span class="tag">系统上下文</span><span class="tag">分层架构</span><span class="tag">数据流设计</span>
+    <span class="tag b">ADR 选型决策</span><span class="tag b">数据模型</span><span class="tag b">接口契约</span>
+    <span class="tag p">非功能设计</span><span class="tag g">部署架构</span>
+  </div>
+</div></header>
+
+<!-- 00 技术演进主线 + 项目一览 -->
+<section class="chapter"><div class="wrap">
+  <div class="chapter-head"><span class="ch-no">00</span>
+    <div class="ch-kick">OVERVIEW · 全局视角</div>
+    <h2>技术演进主线与项目一览</h2>
+    <div class="ch-meta"><span><b>一句话主线</b>　单体 + Netflix 栈 → 微服务 Alibaba 栈 → 云原生集成 → AI 原生</span></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">00.1</span><h3>技术演进主线</h3><span class="ss-en">EVOLUTION TIMELINE</span></div>
+  <p class="tx">四个项目不是四套孤立技术，而是一条<strong>被业务规模与生态成熟度推着走</strong>的演进链。每一步都能对上时间点，经得起技术面试官按年代追问——这是选型能力，不是堆名词。</p>
+  <div class="evo">
+    <div class="evo-node"><div class="dot"></div><div class="yr">2017</div><div class="tt">单体 + Netflix 栈</div><div class="dd">Spring Boot + Eureka/Hystrix/Zuul<br>Vue2 · RabbitMQ · ES+OpenCV</div></div>
+    <div class="evo-node"><div class="dot"></div><div class="yr">2019</div><div class="tt">微服务 Alibaba 栈</div><div class="dd">Nacos/Sentinel/Seata<br>RocketMQ · Drools · 知识图谱</div></div>
+    <div class="evo-node"><div class="dot"></div><div class="yr">2021</div><div class="tt">规模升级</div><div class="dd">Vue3 · K8s 迁移<br>ShardingSphere · 二级缓存</div></div>
+    <div class="evo-node"><div class="dot"></div><div class="yr">2023</div><div class="tt">云原生 + 集成</div><div class="dd">Spring Boot 3 · Vue3/TS<br>API 中台 · ClickHouse</div></div>
+    <div class="evo-node"><div class="dot"></div><div class="yr">2025</div><div class="tt">AI 原生 RAG</div><div class="dd">LangChain · bge · Milvus<br>LLM 网关 · 私有化</div></div>
+  </div>
+  <p class="dflow-cap" style="margin-top:20px"><b>面试可直接讲的一句：</b>2017 单体 + Netflix 栈快速交付 → 2019 业务扩到集团多工厂，迁 Alibaba 微服务栈 + RocketMQ → 2021 上 K8s 与分库分表 → 2023 多系统集成，云原生 + 中台化 → 2025 知识资产化，AI 原生 RAG。每一步都是被业务和生态推着换的，不是一次性建成。</p>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">00.2</span><h3>项目一览矩阵</h3><span class="ss-en">PROJECT MATRIX</span></div>
+  <table class="matrix">
+    <tr><th>项目</th><th>时间 / 公司</th><th>规模</th><th>架构关键词</th><th>核心成果</th></tr>
+    <tr><td>01 主数据与图纸解析</td><td>2017.06–2019.03<br><span class="mini">矢崎集团</span></td><td>3 基地 · 三语</td><td>三层架构 · Netflix 栈<br>OCR+人工复核 · 行级隔离</td><td>调图 25→3 分钟<br>1.2 万零件号</td></tr>
+    <tr><td>02 采购协同质量风控</td><td>2019.04–2023.10<br><span class="mini">矢崎集团</span></td><td>多工厂 · 180+ 供应商</td><td>规则引擎 · SPC · 图谱<br>AHP 评分 · 分布式事务</td><td>异常闭环 6.5→2.3 天<br>追溯覆盖 95%</td></tr>
+    <tr><td>03 体系文件 + OTD 全链路</td><td>2023.11–2025.03<br><span class="mini">精一诚</span></td><td>小微 · 5 系统</td><td>低代码 + Java 定制<br>API 中台 · 适配器</td><td>OTD 74→89%<br>表单 418/575</td></tr>
+    <tr><td>04 衡鉴 AI 驾驶舱</td><td>2025.04–至今<br><span class="mini">精一诚</span></td><td>小微 · 零算力</td><td>RAG pipeline · LLM 网关<br>指标 OLAP · 私有化</td><td>库存周转 86→63 天<br>经损降 31%</td></tr>
+  </table>
+</div></section>
+
+<!-- ============== 项目一 ============== -->
+<section class="chapter"><div class="wrap">
+  <div class="chapter-head"><span class="ch-no">01</span>
+    <div class="ch-kick">PROJECT 01 · 漳州矢崎汽配（集团）· 2017.06 — 2019.03</div>
+    <h2>集团级供应链主数据治理<br>与工程图文档智能解析平台</h2>
+    <div class="ch-meta">
+      <span><b>角色</b>　数字化产品负责人（主导架构 + 核心模块）</span>
+      <span><b>规模</b>　集团 3 基地 · 中/日/英三语</span>
+      <span><b>定位</b>　需求计划与 MRP 的数据地基</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">01.1</span><h3>系统上下文</h3><span class="ss-en">SYSTEM CONTEXT</span></div>
+  <p class="tx">系统处在集团多基地的图纸与主数据流转中枢：上游是设计/工艺产生的图纸与 BOM，下游是 ERP、MES 两类核心业务系统，用户横跨三个基地与多语种。</p>
+  <div class="ctx">
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">上游 · 数据源</div><ul>
+        <li><b>文件服务器 / 纸质档</b>：中/日/英三语工程图纸</li>
+        <li><b>设计 / 工艺</b>：BOM、工艺路线、ECN 变更</li>
+        <li><b>日系总部</b>：图纸标准与版本规范</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">用户角色</div><ul>
+        <li>生产准备工程师（审厂调图）</li>
+        <li>工艺工程师（ECN 变更维护）</li>
+        <li>新基地 IT（编码体系复用）</li>
+      </ul></div>
+    </div>
+    <div class="ctx-core"><h4>主数据与图纸解析平台</h4><p>统一物料 / 图纸 / 版本三轨编码<br>OCR + 规则抽取多语种字段<br>ECN 事件经 MQ 推送下游<br>factory_id 行级隔离多基地数据</p></div>
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">下游 · 集成系统</div><ul>
+        <li><b>ERP</b>：物料主数据、采购订单</li>
+        <li><b>MES</b>：工艺路线、工位用图回传</li>
+        <li>API 网关双向对接</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">系统边界</div><ul>
+        <li>不做 ERP/MES 本身改造</li>
+        <li>不替代人工终审（主数据写权限）</li>
+        <li>新基地按 factory_id 即接即用</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">01.2</span><h3>分层架构</h3><span class="ss-en">LAYERED ARCHITECTURE</span></div>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>解析层 · 图纸识别</div>
+      <div class="arch-chips">
+        <div class="achip">Tesseract 4 + 版式模板<small>多语种 OCR</small></div>
+        <div class="achip">规则 / 词典 / CRF<small>实体抽取</small></div>
+        <div class="achip">人工复核队列<small>低置信度兜底 · 人保留终审</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>主数据层 · 编码与存储</div>
+      <div class="arch-chips">
+        <div class="achip">三轨编码模型<small>物料 / 图纸 / 版本</small></div>
+        <div class="achip">MySQL 5.7<small>主从读写分离</small></div>
+        <div class="achip">Redis 3<small>图号映射 + 分布式锁</small></div>
+        <div class="achip">MinIO<small>原图存储</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>服务层 · 微服务治理（Netflix 栈）</div>
+      <div class="arch-chips">
+        <div class="achip">Java 8 / Spring Boot<small>服务化</small></div>
+        <div class="achip">Eureka + Ribbon + Feign<small>注册 / 负载 / 调用</small></div>
+        <div class="achip">Hystrix + Zuul<small>熔断降级 / 网关限流</small></div>
+        <div class="achip">Security + JWT + RBAC<small>factory_id 行级隔离</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>检索与集成层</div>
+      <div class="arch-chips">
+        <div class="achip">ES + IK 分词<small>全文检索</small></div>
+        <div class="achip">OpenCV ORB<small>相似图特征检索</small></div>
+        <div class="achip">RabbitMQ<small>ECN 变更事件广播</small></div>
+        <div class="achip">Quartz + Docker + Jenkins<small>夜间对账 / 灰度发布</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>前端：</b>Vue2 + Element UI（2017 前端未普遍上 TS）。<b>为什么四层：</b>解析与主数据解耦，识别算法升级不影响编码体系；服务层统一治理与权限；检索/集成层独立扩缩。图纸版本与 BOM、工艺路线强绑定，变更以事件驱动下游校验。</div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">01.3</span><h3>核心数据流</h3><span class="ss-en">DATA FLOW</span></div>
+  <div class="flowrow">
+    <div class="fr-label">图纸入库与主数据形成 <span class="badge">WRITE PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">图纸上传<small>PDF/扫描件</small></div><span class="df-arw">→</span>
+      <div class="df-node hl">OCR + 模板抽取<small>标题栏/明细表/BOM</small></div><span class="df-arw">→</span>
+      <div class="df-node">置信度判定</div><span class="df-arw">→</span>
+      <div class="df-node">人工复核队列<small>低置信度</small></div><span class="df-arw">→</span>
+      <div class="df-node hl">主数据写入<small>三轨编码</small></div><span class="df-arw">→</span>
+      <div class="df-node">ES 索引<small>全文+特征</small></div>
+    </div>
+  </div>
+  <div class="flowrow">
+    <div class="fr-label">ECN 工程变更推送 <span class="badge">EVENT PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">版本变更</div><span class="df-arw">→</span>
+      <div class="df-node hl">事件发布<small>RabbitMQ</small></div><span class="df-arw">→</span>
+      <div class="df-node">ERP 校验</div><span class="df-arw">→</span>
+      <div class="df-node">MES 校验</div><span class="df-arw">→</span>
+      <div class="df-node hl">工位用图更新<small>T+2天→实时</small></div>
+    </div>
+    <div class="dflow-cap"><b>兜底设计：</b>OCR 低置信度字段绝不直接写主数据，进人工复核队列；Hystrix 对 OCR 超时做熔断降级（fallback）；Quartz 夜间跑主数据对账，保证跨系统一致性。</div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">01.4</span><h3>技术选型决策（ADR）</h3><span class="ss-en">ARCHITECTURE DECISION RECORD</span></div>
+  <table class="adr">
+    <tr><th>决策点</th><th>选择</th><th>理由 / 解决什么</th><th>备选方案（为何不选）</th></tr>
+    <tr><td>微服务框架</td><td><span class="pick">Spring Cloud Netflix</span></td><td class="why">2017 年 Alibaba 栈尚未成熟（Nacos/Sentinel 2018 才开源、Seata 2019），Netflix 是当时主流</td><td class="alt">Nacos/Sentinel/Seata —— 时间点上根本用不上，硬套会被面试官看穿</td></tr>
+    <tr><td>图纸识别</td><td><span class="pick">Tesseract 4 + 版式模板 + CRF</span></td><td class="why">固定版式单据 OCR 可到约 96%，配规则/词典抽取标题栏与明细表，成本可控</td><td class="alt">深度学习版式模型 / 向量语义检索 —— 2017 不成熟；NLP 实体抽取（BERT 2018 后才有）</td></tr>
+    <tr><td>识别写入策略</td><td><span class="pick">人工复核兜底</span></td><td class="why">低置信度字段人工终审，避免错字变成错误物料编码导致错料停线</td><td class="alt">AI 全自动写入 —— 一个错编码代价远大于复核人力</td></tr>
+    <tr><td>检索方案</td><td><span class="pick">ES + IK + OpenCV ORB</span></td><td class="why">全文检索 + 相似图特征，满足按图号/物料/关键词/相似图查找</td><td class="alt">向量语义检索（Embedding）—— 2023 后才成立，放 2017 是穿越</td></tr>
+    <tr><td>消息中间件</td><td><span class="pick">RabbitMQ</span></td><td class="why">2017 制造业主流选型，稳定、运维简单，承载 ECN 广播足够</td><td class="alt">RocketMQ —— 当时国内制造企业极少用，2020 后项目二再换代</td></tr>
+    <tr><td>多基地隔离</td><td><span class="pick">factory_id 行级隔离</span></td><td class="why">RBAC 到按钮级 + 数据行级隔离，新基地接入即复用编码体系，无需重建</td><td class="alt">分库分表 —— 早期数据量未到，ShardingSphere 2021 才在项目二引入</td></tr>
+  </table>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">01.5</span><h3>核心数据模型</h3><span class="ss-en">DATA MODEL</span></div>
+  <div class="er-grid">
+    <div class="er-card"><div class="er-name">material</div><div class="er-cn">物料主数据</div><ul>
+      <li><span class="pk">PK</span> material_code <span class="fl">三轨编码</span></li>
+      <li><span class="fl">name / spec / unit</span></li>
+      <li><span class="fk">FK</span> factory_id</li>
+      <li><span class="fl">version / status</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">drawing</div><div class="er-cn">图纸主数据</div><ul>
+      <li><span class="pk">PK</span> drawing_no</li>
+      <li><span class="fk">FK</span> material_code</li>
+      <li><span class="fl">lang (zh/jp/en)</span></li>
+      <li><span class="fl">minio_obj / ocr_status</span></li>
+      <li><span class="fk">FK</span> factory_id</li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">drawing_version</div><div class="er-cn">版本与 ECN</div><ul>
+      <li><span class="pk">PK</span> version_id</li>
+      <li><span class="fk">FK</span> drawing_no</li>
+      <li><span class="fl">ecn_no / effective_date</span></li>
+      <li><span class="fl">is_current</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">bom</div><div class="er-cn">BOM 结构</div><ul>
+      <li><span class="pk">PK</span> bom_id</li>
+      <li><span class="fk">FK</span> parent_material</li>
+      <li><span class="fk">FK</span> child_material</li>
+      <li><span class="fl">qty / process_route</span></li>
+    </ul></div>
+  </div>
+  <p class="dflow-cap" style="margin-top:14px"><b>关键约束：</b>图纸版本与 BOM、工艺路线强绑定；所有实体带 factory_id 做行级隔离；版本变更以事件发布，下游 ERP/MES 据此触发校验。</p>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">01.6</span><h3>关键接口设计</h3><span class="ss-en">INTERFACE CONTRACT</span></div>
+  <div class="iface">
+    <div class="iface-row"><span class="method">GET</span><div class="ibody"><div class="ipath">/api/drawing/search?key=&material=&factory_id=</div><div class="idesc">混合检索：返回当前有效版本图纸，按 factory_id 隔离，P50 ≤ 3 分钟</div></div></div>
+    <div class="iface-row"><span class="method">POST</span><div class="ibody"><div class="ipath">/api/ocr/extract</div><div class="idesc">图纸结构化抽取，返回字段 + 置信度；低置信度字段标记待复核，不落主数据</div></div></div>
+    <div class="iface-row"><span class="method evt">EVENT</span><div class="ibody"><div class="ipath">ecm.drawing.changed</div><div class="idesc">RabbitMQ 广播 ECN 变更事件，ERP/MES 订阅并触发下游版本校验（T+2 天→实时）</div></div></div>
+    <div class="iface-row"><span class="method mq">BATCH</span><div class="ibody"><div class="ipath">Quartz · nightly_reconcile</div><div class="idesc">夜间主数据对账，比对平台与 ERP 物料/图纸版本，差异告警</div></div></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">01.7</span><h3>非功能设计与部署</h3><span class="ss-en">NFR & DEPLOYMENT</span></div>
+  <div class="nfr-grid">
+    <div class="nfr-card"><div class="nt">高可用 · 性能</div><div class="nd">MySQL 5.7 主从读写分离；Redis 缓存高频图号映射；Hystrix 线程池隔离 + fallback 兜底 OCR 超时，<b>单服务故障不拖垮全局</b>。</div></div>
+    <div class="nfr-card"><div class="nt">数据一致性</div><div class="nd">ECN 变更经 MQ 异步广播 + 夜间对账兜底；图纸版本与 BOM/工艺路线强绑定，<b>避免错料停线</b>。</div></div>
+    <div class="nfr-card"><div class="nt">安全 · 隔离</div><div class="nd">Spring Security + JWT + RBAC 到按钮级；factory_id 行级数据隔离，<b>三基地数据互不可见</b>；原图 MinIO 存储受控。</div></div>
+    <div class="nfr-card"><div class="nt">可维护性</div><div class="nd">三语操作手册；解析层与主数据层解耦，识别算法升级不影响编码体系；UAT 用例 + 试点验证。</div></div>
+  </div>
+  <div class="deploy" style="margin-top:14px">
+    <span class="dchip"><b>Docker</b> 容器化</span><span class="dchip"><b>Jenkins</b> CI/CD</span><span class="dchip"><b>灰度</b> 1 条产线试点</span><span class="dchip"><b>推广</b> 多基地复用</span>
+    <div class="dtxt"><b>上线节奏：</b>先 1 条产线试点跑通 UAT，再按 factory_id 逐基地推广。2017 年未上 K8s（2015 才 v1.0、制造业采用更晚），Docker + Jenkins 是当时的合理选择。</div>
+  </div>
+</div></section>
+
+<!-- ============== 项目二 ============== -->
+<section class="chapter"><div class="wrap">
+  <div class="chapter-head"><span class="ch-no">02</span>
+    <div class="ch-kick">PROJECT 02 · 漳州矢崎汽配（集团）· 2019.04 — 2023.10</div>
+    <h2>集团采购协同与<br>供应商质量风控平台</h2>
+    <div class="ch-meta">
+      <span><b>角色</b>　数字化产品负责人</span>
+      <span><b>规模</b>　集团多工厂 · 180+ 供应商</span>
+      <span><b>定位</b>　进新能源客户名录的"拿单资质"</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">02.1</span><h3>系统上下文</h3><span class="ss-en">SYSTEM CONTEXT</span></div>
+  <div class="ctx">
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">上游 · 数据源</div><ul>
+        <li><b>来料检验</b>：检验数据、不良记录</li>
+        <li><b>客户审核条款</b>：IATF 16949 / VDA6.3</li>
+        <li><b>集团 SSO</b>：统一身份</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">用户角色</div><ul>
+        <li>来料检验员（扫码检验）</li>
+        <li>质量工程师（8D / 根因）</li>
+        <li>采购经理（分级 / 份额）</li>
+      </ul></div>
+    </div>
+    <div class="ctx-core"><h4>采购协同与质量风控平台</h4><p>来料检验→异常识别→根因分析→整改闭环→供应商画像<br>规则引擎可配置 · SPC 前置预警<br>知识图谱辅助根因 · AHP 自动分级</p></div>
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">下游 · 集成系统</div><ul>
+        <li><b>QMS / ERP / MES</b>：检验与不良工单联动</li>
+        <li>不良品触发退货 / 扣款工单</li>
+        <li>评分联动采购准入与份额</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">外部约束</div><ul>
+        <li>新能源客户批次追溯 / PPAP 要求</li>
+        <li>合格供应商名录准入</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">02.2</span><h3>分层架构与技术演进</h3><span class="ss-en">LAYERED ARCHITECTURE</span></div>
+  <p class="tx">项目跨度 4 年半，架构<b>不是一次建成</b>，而是随业务从单厂扩到集团多工厂、随生态成熟度换代——这本身就是选型能力的体现。</p>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>接入层 · 多角色门户</div>
+      <div class="arch-chips">
+        <div class="achip">Vue2 → Vue3 + Element Plus<small>2021 升级节点</small></div>
+        <div class="achip">ECharts 质量驾驶舱<small>指标与趋势可视化</small></div>
+        <div class="achip">OAuth2 SSO<small>对接集团统一身份</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>服务层 · 微服务治理</div>
+      <div class="arch-chips">
+        <div class="achip">Spring Boot 2.x<small>2019 底座</small></div>
+        <div class="achip">Spring Cloud Alibaba<small>Nacos / Sentinel / Gateway / Seata / SkyWalking</small></div>
+        <div class="achip">Drools<small>规则引擎</small></div>
+        <div class="achip">Seata<small>跨系统分布式事务</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>智能层 · 检测与分析</div>
+      <div class="arch-chips">
+        <div class="achip">Python SPC<small>X-bar/R、Cpk 异常检测</small></div>
+        <div class="achip">Neo4j<small>缺陷—工序—供应商—批次图谱</small></div>
+        <div class="achip">AHP 模型<small>供应商评分分级</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>数据层 · 存储与集成</div>
+      <div class="arch-chips">
+        <div class="achip">MySQL + ShardingSphere<small>2021 分库分表</small></div>
+        <div class="achip">Redis + Caffeine<small>二级缓存评分与规则</small></div>
+        <div class="achip">RocketMQ<small>替换 RabbitMQ 承载事件流</small></div>
+        <div class="achip">Docker → K8s<small>2021 容器迁移</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>演进节点：</b>2019 从 Netflix 栈迁 Alibaba 栈（Nacos 2018 开源、2019 毕业；Sentinel 2018；Seata 2019）；RocketMQ 替换 RabbitMQ。2021 业务扩到集团多工厂，升 Vue3、容器迁 K8s、MySQL 引 ShardingSphere、Redis 加 Caffeine 二级缓存。<b>每次换代由业务规模或生态成熟度驱动。</b></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">02.3</span><h3>核心数据流</h3><span class="ss-en">DATA FLOW</span></div>
+  <div class="flowrow">
+    <div class="fr-label">来料异常 8D 闭环 <span class="badge">CORE PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">扫码检验</div><span class="df-arw">→</span>
+      <div class="df-node hl">异常识别<small>严重度分级</small></div><span class="df-arw">→</span>
+      <div class="df-node">围堵</div><span class="df-arw">→</span>
+      <div class="df-node hl">根因分析<small>知识图谱辅助</small></div><span class="df-arw">→</span>
+      <div class="df-node">整改 CAPA</div><span class="df-arw">→</span>
+      <div class="df-node hl">关闭 + 留痕<small>6.5→2.3 天</small></div>
+    </div>
+  </div>
+  <div class="flowrow">
+    <div class="fr-label">前置预警与评级联动 <span class="badge">INTELLIGENCE PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">SPC 控制图<small>X-bar/R · Cpk</small></div><span class="df-arw">→</span>
+      <div class="df-node hl">越界/趋势告警<small>Sentinel 削峰</small></div><span class="df-arw">→</span>
+      <div class="df-node">AHP 月度评分<small>40/30/20/10</small></div><span class="df-arw">→</span>
+      <div class="df-node hl">供应商分级</div><span class="df-arw">→</span>
+      <div class="df-node">联动准入/份额</div>
+    </div>
+    <div class="dflow-cap"><b>一致性设计：</b>异常单跨 QMS/ERP/MES 用 Seata 保证分布式事务一致；不良品自动生成退货/扣款工单；评分按月度快照，联动采购决策可复算。</div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">02.4</span><h3>技术选型决策（ADR）</h3><span class="ss-en">ARCHITECTURE DECISION RECORD</span></div>
+  <table class="adr">
+    <tr><th>决策点</th><th>选择</th><th>理由 / 解决什么</th><th>备选方案（为何不选）</th></tr>
+    <tr><td>规则承载</td><td><span class="pick">Drools 规则引擎</span></td><td class="why">审核条款随客户/年份变化，做成业务可自助配置的规则与审批流，阈值调整不改代码</td><td class="alt">写死在代码里 —— 每次标准更新都要开发改代码重上线，多客户场景不可持续</td></tr>
+    <tr><td>根因分析</td><td><span class="pick">Neo4j 知识图谱</span></td><td class="why">"缺陷—工序—供应商—批次"多跳关联，关系库查起来吃力，图谱可快速定位复发模式</td><td class="alt">MySQL 多表 JOIN —— 多跳关联性能差、语义不直观</td></tr>
+    <tr><td>供应商评分</td><td><span class="pick">AHP 层次分析法</span></td><td class="why">质量 40/交付 30/成本 20/响应 10，参数化可调整，让分级从"拍脑袋"变可解释可复算</td><td class="alt">主观打分 —— 无依据、供应商不认、无法联动份额</td></tr>
+    <tr><td>微服务栈换代</td><td><span class="pick">Spring Cloud Alibaba</span></td><td class="why">2019 生态成熟，Nacos 注册配置、Sentinel 熔断限流、Seata 分布式事务、SkyWalking 链路追踪</td><td class="alt">继续 Netflix —— Netflix 系组件陆续停止演进，顺应生态换代</td></tr>
+    <tr><td>消息中间件</td><td><span class="pick">RocketMQ</span></td><td class="why">替换 RabbitMQ，承载检验数据与异常事件流，吞吐与顺序性更适合集团规模</td><td class="alt">RabbitMQ —— 项目一沿用，规模扩大后换代</td></tr>
+    <tr><td>2021 存储升级</td><td><span class="pick">ShardingSphere + 二级缓存</span></td><td class="why">数据量大后分库分表；Redis 集群 + Caffeine 本地缓存评分与规则，热点读不压 DB</td><td class="alt">单库单表 + 纯 Redis —— 规模上来后性能瓶颈</td></tr>
+  </table>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">02.5</span><h3>核心数据模型</h3><span class="ss-en">DATA MODEL</span></div>
+  <div class="er-grid">
+    <div class="er-card"><div class="er-name">supplier</div><div class="er-cn">供应商主数据</div><ul>
+      <li><span class="pk">PK</span> supplier_id</li>
+      <li><span class="fl">name / tier / status</span></li>
+      <li><span class="fl">grade (AHP 生成)</span></li>
+      <li><span class="fl">share_quota / factory_id</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">inspection</div><div class="er-cn">来料检验单</div><ul>
+      <li><span class="pk">PK</span> inspection_id</li>
+      <li><span class="fk">FK</span> supplier_id / batch_no</li>
+      <li><span class="fl">char_value / cpk</span></li>
+      <li><span class="fl">result / inspect_time</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">abnormal_8d</div><div class="er-cn">异常与 8D 闭环</div><ul>
+      <li><span class="pk">PK</span> abnormal_id</li>
+      <li><span class="fk">FK</span> inspection_id</li>
+      <li><span class="fl">severity / state</span></li>
+      <li><span class="fl">containment / rca / capa</span></li>
+      <li><span class="fl">close_time</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">score_snapshot</div><div class="er-cn">评分快照</div><ul>
+      <li><span class="pk">PK</span> snapshot_id</li>
+      <li><span class="fk">FK</span> supplier_id</li>
+      <li><span class="fl">q40 / d30 / c20 / r10</span></li>
+      <li><span class="fl">month / total</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">Neo4j Graph</div><div class="er-cn">根因知识图谱</div><ul>
+      <li><span class="fl">(:Defect)-[:OCCURS_IN]-&gt;(:Process)</li>
+      <li><span class="fl">(:Defect)-[:FROM]-&gt;(:Supplier)</li>
+      <li><span class="fl">(:Defect)-[:IN_BATCH]-&gt;(:Batch)</li>
+      <li><span class="fl">辅助复发识别与历史关联</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">02.6</span><h3>关键接口设计</h3><span class="ss-en">INTERFACE CONTRACT</span></div>
+  <div class="iface">
+    <div class="iface-row"><span class="method">POST</span><div class="ibody"><div class="ipath">/api/inspection/record</div><div class="idesc">检验数据自动采集，按严重度分派责任工程师，异常单创建即入 8D 状态机</div></div></div>
+    <div class="iface-row"><span class="method">GET</span><div class="ibody"><div class="ipath">/api/graph/rootcause?defect=&batch=</div><div class="idesc">图谱多跳查询，返回关联工序/供应商/批次与历史同类案例</div></div></div>
+    <div class="iface-row"><span class="method evt">EVENT</span><div class="ibody"><div class="ipath">qms.abnormal.closed</div><div class="idesc">RocketMQ 事件驱动 QMS/ERP/MES 联动，Seata 保证跨系统分布式事务一致</div></div></div>
+    <div class="iface-row"><span class="method">SCHED</span><div class="ibody"><div class="ipath">XXL-Job · monthly_score</div><div class="idesc">月度 AHP 评分与看板快照，联动采购准入与份额分配建议</div></div></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">02.7</span><h3>非功能设计与部署</h3><span class="ss-en">NFR & DEPLOYMENT</span></div>
+  <div class="nfr-grid">
+    <div class="nfr-card"><div class="nt">高可用 · 削峰</div><div class="nd">Sentinel 对检验数据高峰做熔断/降级/限流；Seata 保证异常单跨 QMS/ERP/MES 的<b>分布式事务一致性</b>。</div></div>
+    <div class="nfr-card"><div class="nt">可观测</div><div class="nd">SkyWalking 全链路追踪定位集成超时；异常单全程留痕、状态可追溯，满足客户审核证据链。</div></div>
+    <div class="nfr-card"><div class="nt">性能 · 缓存</div><div class="nd">Redis + Caffeine 二级缓存供应商评分与规则配置，热点读不压 DB；ShardingSphere 分库分表支撑数据增长。</div></div>
+    <div class="nfr-card"><div class="nt">安全 · 隔离</div><div class="nd">OAuth2 SSO 对接集团身份，RBAC + 多工厂数据隔离；规则变更留版本记录，可回溯。</div></div>
+  </div>
+  <div class="deploy" style="margin-top:14px">
+    <span class="dchip"><b>Docker → K8s</b> 2021 迁移</span><span class="dchip"><b>Jenkins</b> CI/CD</span><span class="dchip"><b>3 期</b> 灰度上线</span><span class="dchip"><b>多工厂</b> 试点推广</span>
+    <div class="dtxt"><b>上线节奏：</b>分 3 期——P1 异常闭环、P2 预警与图谱、P3 分级与联动；每期多工厂灰度试点→推广+培训，2021 同步完成架构升级。</div>
+  </div>
+</div></section>
+
+<!-- ============== 项目三 ============== -->
+<section class="chapter"><div class="wrap">
+  <div class="chapter-head"><span class="ch-no">03</span>
+    <div class="ch-kick">PROJECT 03 · 精一诚科技 · 2023.11 — 2025.03</div>
+    <h2>体系文件数字化与供应链五模块<br>· OTD 全链路打通</h2>
+    <div class="ch-meta">
+      <span><b>角色</b>　数字化产品经理（兼项目负责人）</span>
+      <span><b>规模</b>　小微企业 · 5 系统集成</span>
+      <span><b>定位</b>　金蝶 K3 底座 + API 中台 + 适配器</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">03.1</span><h3>系统上下文</h3><span class="ss-en">SYSTEM CONTEXT</span></div>
+  <div class="ctx">
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">上游 · 数据源</div><ul>
+        <li><b>1,264 份四级体系文件</b>（3/36/648/575，非从零）</li>
+        <li><b>客户审厂条款</b>：第二方审核约束</li>
+        <li>销售订单 / 采购 / 生产 / 仓储</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">用户角色</div><ul>
+        <li>计划员（MRP / 齐套校验）</li>
+        <li>质量经理（审厂资料调阅）</li>
+        <li>仓储主管（PDA 扫码）</li>
+      </ul></div>
+    </div>
+    <div class="ctx-core"><h4>供应链数字化核心平台</h4><p>体系文件受控数字化 → 条款转系统规则<br>订单→需求计划→采购协同→MRP→库存优化→厂内物流→交付<br>API 中台 + 适配器统一对接五系统</p></div>
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">下游 · 集成系统</div><ul>
+        <li><b>金蝶 K3</b>：财务/供应链底座</li>
+        <li><b>MES / WMS / TMS / QMS</b>：五系统集成</li>
+        <li>适配器 + 幂等/重试/对账</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">外部约束</div><ul>
+        <li>下游客户交期可视 / 批次追溯</li>
+        <li>OTO 直接影响续单</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">03.2</span><h3>分层架构</h3><span class="ss-en">LAYERED ARCHITECTURE</span></div>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>接入层 · 多端</div>
+      <div class="arch-chips">
+        <div class="achip">Vue3 + TypeScript<small>表单与业务看板</small></div>
+        <div class="achip">Element Plus + ECharts 5<small>UI 与数据大屏</small></div>
+        <div class="achip">H5 / PDA 扫码端<small>厂内物流与成品仓</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>应用层 · 业务引擎</div>
+      <div class="arch-chips">
+        <div class="achip">低代码表单 / 流程引擎<small>起步快速验证</small></div>
+        <div class="achip">Java / Spring Boot 3<small>K3 对接 + 复杂校验定制</small></div>
+        <div class="achip">Spring Cloud Alibaba 2022.x<small>微服务治理</small></div>
+        <div class="achip">体系文件受控模块<small>DCN 变更 · 版本发布</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>集成层 · API 中台（适配器模式）</div>
+      <div class="arch-chips">
+        <div class="achip">API 网关 + 适配器<small>统一对接五系统</small></div>
+        <div class="achip">幂等 / 重试 / 对账<small>跨系统单据一致性</small></div>
+        <div class="achip">RocketMQ<small>单据状态事件流</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>数据层 · 存储与分析</div>
+      <div class="arch-chips">
+        <div class="achip">金蝶 K3<small>财务/供应链底座</small></div>
+        <div class="achip">MySQL + Redis<small>业务数据 + 审批流/字典缓存</small></div>
+        <div class="achip">ClickHouse<small>OTD 与库存指标分析</small></div>
+        <div class="achip">Docker + K8s + Jenkins<small>容器化与 CI/CD</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>为什么这样分层：</b>低代码解决"无专职开发又要快速见效"，Java 定制补关键逻辑；集成层独立成 API 中台是这套架构的核心——适配器模式让"接新系统不改核心"，幂等/重试/对账解决五系统数据一致性（最易被忽略、上线后最易出问题的地方）。技术栈与项目二 K8s 迁移接得上，是"云原生 + 中台化集成"的延续。</div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">03.3</span><h3>核心数据流</h3><span class="ss-en">DATA FLOW</span></div>
+  <div class="flowrow">
+    <div class="fr-label">文件治理 → 规则转译 <span class="badge">FOUNDATION PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">审厂条款约束</div><span class="df-arw">→</span>
+      <div class="df-node hl">四级文件受控<small>编号/版本/DCN</small></div><span class="df-arw">→</span>
+      <div class="df-node">数字化发布<small>旧版回收</small></div><span class="df-arw">→</span>
+      <div class="df-node hl">条款转系统规则<small>字段/流程/状态机</small></div><span class="df-arw">→</span>
+      <div class="df-node">418/575 表单上线</div>
+    </div>
+  </div>
+  <div class="flowrow">
+    <div class="fr-label">OTD 全链路状态流转 <span class="badge">CORE PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">销售订单</div><span class="df-arw">→</span>
+      <div class="df-node">需求计划</div><span class="df-arw">→</span>
+      <div class="df-node">采购协同</div><span class="df-arw">→</span>
+      <div class="df-node hl">MRP + 齐套校验<small>不齐套不投产</small></div><span class="df-arw">→</span>
+      <div class="df-node">库存优化</div><span class="df-arw">→</span>
+      <div class="df-node">厂内物流<small>PDA 扫码</small></div><span class="df-arw">→</span>
+      <div class="df-node hl">交付 OTD<small>74→89%</small></div>
+    </div>
+    <div class="dflow-cap"><b>杠杆点：</b>制造业交期延误最常见的根因不是产能，而是"物料没齐套就开工、中途缺料停线"。齐套校验规则上线后，交期异常响应从 48h 压到 8h，是 OTD 提升的最大贡献点。</div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">03.4</span><h3>技术选型决策（ADR）</h3><span class="ss-en">ARCHITECTURE DECISION RECORD</span></div>
+  <table class="adr">
+    <tr><th>决策点</th><th>选择</th><th>理由 / 解决什么</th><th>备选方案（为何不选）</th></tr>
+    <tr><td>实施顺序</td><td><span class="pick">先治文件，再上系统</span></td><td class="why">混乱的规则不能被数字化、只能被更快固化；先统一 1,264 份文件编号/版本/受控，再转系统规则</td><td class="alt">直接上系统 —— 把错误版本更快电子化分发，审厂仍缺项</td></tr>
+    <tr><td>底座选型</td><td><span class="pick">金蝶 K3 + Java 定制</span></td><td class="why">按"约束选型"：K3 做成熟财务/供应链底座（国产、对标 SAP/Oracle 逻辑），自研只补 K3 做不了的复杂校验与集成</td><td class="alt">全自研 ERP —— 无专职开发、预算有限，是无底洞</td></tr>
+    <tr><td>起步方式</td><td><span class="pick">低代码表单/流程引擎</span></td><td class="why">无专职开发又要快速见效，低代码先跑通、Java 定制补关键环节</td><td class="alt">纯手写全部表单 —— 周期长、跟不上业务</td></tr>
+    <tr><td>集成架构</td><td><span class="pick">API 中台 + 适配器模式</span></td><td class="why">统一对接五系统，接新系统不改核心；幂等/重试/对账保证跨系统单据一致</td><td class="alt">点对点直连 —— 五系统间 N×N 耦合，一处改动牵全身</td></tr>
+    <tr><td>前端框架</td><td><span class="pick">Vue3 + TypeScript</span></td><td class="why">支撑复杂表单与看板，TS 提升大型前端可维护性（2023 已成熟）</td><td class="alt">Vue2 —— 项目二的旧栈，新项目用新一代</td></tr>
+    <tr><td>指标分析</td><td><span class="pick">ClickHouse</span></td><td class="why">OTD 与库存指标 OLAP 聚合查询快，支撑实时大屏与趋势分析</td><td class="alt">MySQL 直接聚合 —— 大数据量下查询慢、拖垮业务库</td></tr>
+  </table>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">03.5</span><h3>核心数据模型</h3><span class="ss-en">DATA MODEL</span></div>
+  <div class="er-grid">
+    <div class="er-card"><div class="er-name">doc_control</div><div class="er-cn">四级体系文件</div><ul>
+      <li><span class="pk">PK</span> doc_id</li>
+      <li><span class="fl">level (1-4) / code</span></li>
+      <li><span class="fl">version / status / dcn</span></li>
+      <li><span class="fl">effective / review_date</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">form_instance</div><div class="er-cn">表单实例</div><ul>
+      <li><span class="pk">PK</span> form_id</li>
+      <li><span class="fk">FK</span> template_id</li>
+      <li><span class="fl">data_json / state</span></li>
+      <li><span class="fl">submitter / approval</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">sku_master</div><div class="er-cn">物料主数据</div><ul>
+      <li><span class="pk">PK</span> sku_code</li>
+      <li><span class="fl">name / spec / safety_stock</span></li>
+      <li><span class="fl">replenish_rule / lead_time</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">order_state</div><div class="er-cn">OTD 订单状态</div><ul>
+      <li><span class="pk">PK</span> order_line_id</li>
+      <li><span class="fl">node / state / promise_date</span></li>
+      <li><span class="fk">FK</span> work_order</li>
+      <li><span class="fl">exception_flag</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">adapter_map</div><div class="er-cn">适配器映射</div><ul>
+      <li><span class="pk">PK</span> map_id</li>
+      <li><span class="fl">system / entity / field</span></li>
+      <li><span class="fl">idempotent_key / retry</span></li>
+      <li><span class="fl">reconcile_rule</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">03.6</span><h3>关键接口设计</h3><span class="ss-en">INTERFACE CONTRACT</span></div>
+  <div class="iface">
+    <div class="iface-row"><span class="method">POST</span><div class="ibody"><div class="ipath">/api/mrp/availability-check</div><div class="idesc">齐套校验：工单下达前校验物料可用性，不齐套阻断投产并推送缺料预警</div></div></div>
+    <div class="iface-row"><span class="method">POST</span><div class="ibody"><div class="ipath">/api/doc/dcn-publish</div><div class="idesc">文件 DCN 变更：审批通过后新版本电子发布、旧版自动回收作废、全程留痕</div></div></div>
+    <div class="iface-row"><span class="method evt">EVENT</span><div class="ibody"><div class="ipath">supplychain.order.state_changed</div><div class="idesc">RocketMQ 单据状态事件流，驱动 K3/MES/WMS/TMS/QMS 五系统状态同步（T+0）</div></div></div>
+    <div class="iface-row"><span class="method mq">ADAPTER</span><div class="ibody"><div class="ipath">Adapter[K3|MES|WMS|TMS|QMS]</div><div class="idesc">统一适配器接口，幂等键 + 重试 + 对账保证跨系统单据最终一致</div></div></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">03.7</span><h3>非功能设计与部署</h3><span class="ss-en">NFR & DEPLOYMENT</span></div>
+  <div class="nfr-grid">
+    <div class="nfr-card"><div class="nt">数据一致性</div><div class="nd">适配器 + 幂等/重试/对账保证跨系统单据最终一致；单据状态变更 T+0 同步，<b>五系统不打架</b>。</div></div>
+    <div class="nfr-card"><div class="nt">可扩展性</div><div class="nd">集成层适配器模式，接新系统不改核心；表单引擎与流程规则可整体复制到新业务线。</div></div>
+    <div class="nfr-card"><div class="nt">安全 · 权限</div><div class="nd">RBAC 到字段级；受控文件按岗位权限分发，审厂资料全程留痕、可追溯到人。</div></div>
+    <div class="nfr-card"><div class="nt">甲方管控</div><div class="nd">编写技术标与需求说明书、组织选型评标、ROI 测算、管控外包交付与验收，带 5 人 IT 团队。</div></div>
+  </div>
+  <div class="deploy" style="margin-top:14px">
+    <span class="dchip"><b>Docker + K8s</b> 容器化</span><span class="dchip"><b>Jenkins</b> CI/CD</span><span class="dchip"><b>分批</b> 表单→OTD→仓储</span><span class="dchip"><b>UAT</b> 培训复盘</span>
+    <div class="dtxt"><b>上线节奏：</b>文件治理→规则转译→五系统集成→分批灰度（表单→OTD→仓储）→UAT 与培训复盘。延续项目二的 K8s，是云原生 + 中台化集成的落地。</div>
+  </div>
+</div></section>
+
+<!-- ============== 项目四 ============== -->
+<section class="chapter"><div class="wrap">
+  <div class="chapter-head"><span class="ch-no">04</span>
+    <div class="ch-kick">PROJECT 04 · 精一诚科技 · 2025.04 — 至今</div>
+    <h2>「衡鉴」供应链指标驾驶舱<br>与 AI 赋能平台</h2>
+    <div class="ch-meta">
+      <span><b>角色</b>　数字化产品经理（Owner）</span>
+      <span><b>规模</b>　小微企业 · 零算力私有化</span>
+      <span><b>定位</b>　知识资产化 + 数据驱动迭代</span>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">04.1</span><h3>系统上下文</h3><span class="ss-en">SYSTEM CONTEXT</span></div>
+  <div class="ctx">
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">上游 · 数据源</div><ul>
+        <li><b>1,264 份体系文件</b>（项目三已结构化打标）</li>
+        <li><b>金蝶 K3</b>：经营与供应链数据</li>
+        <li>各业务表 / Excel 散落数据</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">用户角色</div><ul>
+        <li>生产经理（计划达成/交期异常）</li>
+        <li>质量工程师（条款问答带出处）</li>
+        <li>总经理（库存/采购周期趋势）</li>
+      </ul></div>
+    </div>
+    <div class="ctx-core"><h4>衡鉴 · 指标 + AI 中枢</h4><p>五项指标口径统一 → 驾驶舱 + 异常预警<br>体系文件 RAG 化 → 带引用溯源问答<br>AI 建议先待审 · 人工采纳后入流程</p></div>
+    <div class="ctx-col">
+      <div class="ctx-box"><div class="cb-t">下游 · 出口</div><ul>
+        <li><b>Vue3 驾驶舱</b>：指标大屏</li>
+        <li><b>企微/钉钉机器人</b>：随手问</li>
+        <li>预警推送责任人</li>
+      </ul></div>
+      <div class="ctx-box"><div class="cb-t">外部约束</div><ul>
+        <li>小微无人无算力、数据不出内网</li>
+        <li>AI 必须可信可控、不算 demo</li>
+      </ul></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">04.2</span><h3>分层架构</h3><span class="ss-en">LAYERED ARCHITECTURE</span></div>
+  <div class="arch">
+    <div class="arch-layer"><div class="lyr-name"><span class="n">1</span>接入层 · 交互入口</div>
+      <div class="arch-chips">
+        <div class="achip">Vue3 + ECharts<small>指标驾驶舱大屏</small></div>
+        <div class="achip">企微 / 钉钉机器人<small>一线随问随答入口</small></div>
+        <div class="achip">RBAC + JWT<small>岗位级权限控制</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">2</span>服务层 · 业务与 AI 网关</div>
+      <div class="arch-chips">
+        <div class="achip">Java / Spring Boot<small>封装 RAG 服务 + 指标 API</small></div>
+        <div class="achip">LLM 网关<small>鉴权·限流·审计·多模型可切换</small></div>
+        <div class="achip">异常预警引擎<small>规则命中→推送责任人</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">3</span>AI 层 · RAG Pipeline</div>
+      <div class="arch-chips">
+        <div class="achip">文档切分 → bge Embedding<small>1,264 份文件向量化</small></div>
+        <div class="achip">Milvus 向量库<small>语义检索</small></div>
+        <div class="achip">bge-reranker<small>重排序提精度</small></div>
+        <div class="achip">引用溯源 + 置信度阈值<small>幻觉兜底 · 人工复核</small></div>
+      </div>
+    </div>
+    <div class="arch-arrow">↓</div>
+    <div class="arch-layer"><div class="lyr-name"><span class="n">4</span>数据层 · 指标与缓存</div>
+      <div class="arch-chips">
+        <div class="achip">ClickHouse<small>指标计算与趋势分析</small></div>
+        <div class="achip">Redis<small>热点问答缓存</small></div>
+        <div class="achip">金蝶 K3<small>经营与供应链数据源</small></div>
+      </div>
+    </div>
+    <div class="stack-note"><b>为什么这样分层：</b>Python + LangChain 搭 RAG pipeline（生态成熟、迭代快）；bge 中文 Embedding + reranker（中文效果好、开源可私有化）；Milvus 单机版（适配零算力）；Java Spring Boot 封装服务层（团队栈统一、便于对接现有系统）；ClickHouse 做指标 OLAP（聚合快、支撑大屏实时）。这套技术 2023 年后才成立，放 2025 正当其时。</div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">04.3</span><h3>核心数据流</h3><span class="ss-en">DATA FLOW</span></div>
+  <div class="flowrow">
+    <div class="fr-label">指标闭环 <span class="badge">METRIC PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">K3 / 业务表</div><span class="df-arw">→</span>
+      <div class="df-node hl">五项口径计算<small>ClickHouse</small></div><span class="df-arw">→</span>
+      <div class="df-node">驾驶舱可视</div><span class="df-arw">→</span>
+      <div class="df-node hl">异常预警<small>阈值命中</small></div><span class="df-arw">→</span>
+      <div class="df-node">识别瓶颈</div><span class="df-arw">→</span>
+      <div class="df-node hl">驱动产品迭代<small>86→63 天</small></div>
+    </div>
+  </div>
+  <div class="flowrow">
+    <div class="fr-label">RAG 问答与幻觉兜底 <span class="badge">AI PATH</span></div>
+    <div class="dflow">
+      <div class="df-node">用户提问</div><span class="df-arw">→</span>
+      <div class="df-node">向量召回<small>Milvus</small></div><span class="df-arw">→</span>
+      <div class="df-node hl">reranker 重排</div><span class="df-arw">→</span>
+      <div class="df-node">引用溯源</div><span class="df-arw">→</span>
+      <div class="df-node hl">置信度判定</div><span class="df-arw">→</span>
+      <div class="df-node">待审 / 人工复核</div><span class="df-arw">→</span>
+      <div class="df-node hl">采纳入流程</div>
+    </div>
+    <div class="dflow-cap"><b>可信机制（比模型更重要）：</b>每个答案 100% 带原文出处；低置信度不硬答、转人工；AI 输出默认"待审"，人工采纳后才进正式流程。宁可少答，不可错答。</div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">04.4</span><h3>技术选型决策（ADR）</h3><span class="ss-en">ARCHITECTURE DECISION RECORD</span></div>
+  <table class="adr">
+    <tr><th>决策点</th><th>选择</th><th>理由 / 解决什么</th><th>备选方案（为何不选）</th></tr>
+    <tr><td>AI 问答方案</td><td><span class="pick">RAG + 引用溯源 + 置信度兜底</span></td><td class="why">每个答案带原文出处，低置信度转人工，AI 输出默认待审；解决一线"不敢用"</td><td class="alt">大模型自由回答 —— 幻觉无溯源，质量体系场景一个错答案代价极大</td></tr>
+    <tr><td>知识库形态</td><td><span class="pick">自建 RAG（开源模型 + 单机向量库）</span></td><td class="why">商业 SaaS 年费约 15 万且文件涉客户审核资料不便外传；自建投入约 12 万、回本约 5 个月、数据留内网</td><td class="alt">商业知识库 SaaS —— 贵、数据外传风险、不可沉淀自有能力</td></tr>
+    <tr><td>实施顺序</td><td><span class="pick">先驾驶舱，后 AI 问答</span></td><td class="why">指标口径统一是一切基础；没有干净数据和统一定义，AI 洞察就是空中楼阁</td><td class="alt">先上 AI 问答 —— 口径不一，答案自然不可信</td></tr>
+    <tr><td>Embedding / 重排</td><td><span class="pick">bge + bge-reranker</span></td><td class="why">中文语义效果好、开源可私有化；reranker 提升召回精度</td><td class="alt">闭源 Embedding API —— 数据外传、小微按量付费不划算</td></tr>
+    <tr><td>向量库</td><td><span class="pick">Milvus 单机版</span></td><td class="why">适配零算力约束，1,264 份文件量级单机足够，后续可平滑扩容</td><td class="alt">分布式集群 —— 小微无此数据量与运维能力</td></tr>
+    <tr><td>指标计算</td><td><span class="pick">ClickHouse + BI</span></td><td class="why">OLAP 聚合查询快，支撑驾驶舱实时刷新与趋势分析</td><td class="alt">业务库直查 —— 拖垮 K3、口径难统一</td></tr>
+  </table>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">04.5</span><h3>核心数据模型</h3><span class="ss-en">DATA MODEL</span></div>
+  <div class="er-grid">
+    <div class="er-card"><div class="er-name">metric_def</div><div class="er-cn">指标口径定义</div><ul>
+      <li><span class="pk">PK</span> metric_id</li>
+      <li><span class="fl">name / formula</span></li>
+      <li><span class="fl">source / caliber</span></li>
+      <li><span class="fl">owner / update</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">metric_fact</div><div class="er-cn">指标事实表</div><ul>
+      <li><span class="pk">PK</span> fact_id</li>
+      <li><span class="fk">FK</span> metric_id</li>
+      <li><span class="fl">period / value</span></li>
+      <li><span class="fl">threshold / trend</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">doc_chunk</div><div class="er-cn">文件切片 + 向量</div><ul>
+      <li><span class="pk">PK</span> chunk_id</li>
+      <li><span class="fk">FK</span> doc_id</li>
+      <li><span class="fl">text / embedding</span></li>
+      <li><span class="fl">source_ref（溯源定位）</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">qa_log</div><div class="er-cn">问答日志</div><ul>
+      <li><span class="pk">PK</span> qa_id</li>
+      <li><span class="fl">question / answer</span></li>
+      <li><span class="fl">confidence / refs</span></li>
+      <li><span class="fl">status（待审/采纳）</span></li>
+    </ul></div>
+    <div class="er-card"><div class="er-name">alert_rule</div><div class="er-cn">预警规则</div><ul>
+      <li><span class="pk">PK</span> rule_id</li>
+      <li><span class="fk">FK</span> metric_id</li>
+      <li><span class="fl">condition / level</span></li>
+      <li><span class="fl">receiver / action</span></li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">04.6</span><h3>关键接口设计</h3><span class="ss-en">INTERFACE CONTRACT</span></div>
+  <div class="iface">
+    <div class="iface-row"><span class="method">POST</span><div class="ibody"><div class="ipath">/api/rag/ask</div><div class="idesc">RAG 问答：返回答案 + 引用文件 + 章节定位；低置信度标记待复核，不硬答</div></div></div>
+    <div class="iface-row"><span class="method">GET</span><div class="ibody"><div class="ipath">/api/metric/query?metric=&period=</div><div class="idesc">指标查询：按统一口径输出库存周转、准时交付、计划达成、采购周期、经损</div></div></div>
+    <div class="iface-row"><span class="method evt">EVENT</span><div class="ibody"><div class="ipath">metric.alert.triggered</div><div class="idesc">预警规则命中 → 推送责任人（企微/钉钉），并记录处理状态</div></div></div>
+    <div class="iface-row"><span class="method mq">SYNC</span><div class="ibody"><div class="ipath">IncrementalIndex · ≤1h</div><div class="idesc">体系文件更新后知识库增量同步，保证问答基于最新版本</div></div></div>
+  </div>
+</div></section>
+
+<section class="subsec"><div class="wrap">
+  <div class="ss-head"><span class="ss-n">04.7</span><h3>非功能设计与部署</h3><span class="ss-en">NFR & DEPLOYMENT</span></div>
+  <div class="nfr-grid">
+    <div class="nfr-card"><div class="nt">可信 · 可控</div><div class="nd">100% 引用溯源 + 置信度阈值兜底 + AI 建议待审，<b>人工采纳后才入正式流程</b>，守住准确性底线。</div></div>
+    <div class="nfr-card"><div class="nt">性能</div><div class="nd">问答响应 P95 ≤ 3 秒；Redis 缓存热点问答；ClickHouse 支撑大屏实时刷新。</div></div>
+    <div class="nfr-card"><div class="nt">数据不出内网</div><div class="nd">全系统私有化部署、开源模型 + 单机向量库，体系文件与客户审核资料不外传。</div></div>
+    <div class="nfr-card"><div class="nt">可扩展</div><div class="nd">RAG 服务与知识库解耦，换文档域（人事/设备/客户/工艺）即复用；LLM 网关预留多模型切换。</div></div>
+  </div>
+  <div class="deploy" style="margin-top:14px">
+    <span class="dchip"><b>Docker</b> 单机私有化</span><span class="dchip"><b>零算力</b> 刻意不采购</span><span class="dchip"><b>LangChain</b> RAG</span><span class="dchip"><b>分批</b> 驾驶舱→预警→问答</span>
+    <div class="dtxt"><b>上线状态（如实）：</b>指标驾驶舱已上线运行，异常预警与体系问答试运行（分批上线，未做全量验收）。小微 AI 落地的关键不是模型多大，是账算得过来、数据留在自己手里、一线真的用起来。</div>
+  </div>
+</div></section>
+
+<!-- ============== 结尾 ============== -->
+<section class="bottom"><div class="wrap">
+  <p class="tx" style="margin-bottom:18px">四个代表作的系统架构看完了。回到主页看完整履历，或直接联系我。</p>
+  <div class="btns">
+    <a href="index.html" class="btn primary">返回主页 →</a>
+    <a href="mailto:382488114@qq.com" class="btn">联系我</a>
+    <a href="简历.pdf" class="btn">下载简历 PDF</a>
+  </div>
+</div></section>
+
+<footer>© 2026 <span class="gold">李伟斌</span> · 技术型供应链产品经理 · 把事落地的复合型 PM</footer>
+
+</body>
+</html>

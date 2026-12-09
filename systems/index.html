@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="李伟斌 · 精一诚供应链数字化系统在线演示 — ERP/MES/WMS/TMS/QMS 五系统集成 + 数据中台 + 衡鉴 AI">
+<title>系统演示 · 李伟斌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<style>
+:root{--bg:#0d0d0d;--bg2:#141414;--card:#1a1a1a;--card-h:#222;--border:#2a2a2a;--border-h:#3a3a3a;--text:#f2f2f2;--sub:#8a8a8a;--muted:#6f6f6f;--gold:#c9a66b;--gold-h:#d8b980;--gold-soft:rgba(201,166,107,.10);--green:#7cb97c;--blue:#7fa8c9;--radius:16px;--maxw:1100px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-brand{font-weight:700;letter-spacing:.5px}.nav-brand .dot{color:var(--gold)}
+.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:var(--sub);font-size:13px;transition:color .2s}.nav-links a:hover{color:var(--gold)}
+.nav-links .back{color:var(--gold);border:1px solid var(--border-h);padding:6px 14px;border-radius:8px}
+.hero{padding:60px 0 40px;text-align:center;border-bottom:1px solid var(--border)}
+.hero .kicker{color:var(--gold);letter-spacing:3px;font-size:12px;margin-bottom:16px}
+.hero h1{font-size:36px;font-weight:800;letter-spacing:1px}
+.hero h1 span{color:var(--gold)}
+.hero .oneline{color:var(--sub);max-width:720px;margin:18px auto 0;font-size:15px}
+.hero .oneline b{color:var(--text)}
+.stats{display:flex;justify-content:center;gap:48px;margin-top:32px;flex-wrap:wrap}
+.stats .s .n{font-size:30px;font-weight:800;color:var(--gold)}.stats .s .l{font-size:12px;color:var(--muted);margin-top:2px}
+.notice{background:var(--gold-soft);border:1px solid rgba(201,166,107,.25);border-radius:12px;padding:14px 20px;margin:28px 0;color:var(--sub);font-size:13px;line-height:1.7}
+.notice b{color:var(--gold-h)}
+.section{padding:36px 0}.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.sec-head h2{font-size:21px;font-weight:700}.sec-head .en{color:var(--muted);font-size:12px;letter-spacing:1px}.sec-head .line{flex:1;height:1px;background:var(--border)}
+.group-label{font-size:13px;color:var(--gold);letter-spacing:1px;margin:8px 0 14px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:.25s;cursor:pointer;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--gold);background:var(--card-h);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.card::after{content:'→';position:absolute;right:20px;top:20px;color:var(--muted);font-size:18px;transition:.25s}
+.card:hover::after{color:var(--gold);transform:translateX(3px)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#0d0d0d;margin-bottom:14px}
+.card .nm{font-size:17px;font-weight:700;margin-bottom:4px}.card .en{font-size:11px;color:var(--muted);letter-spacing:.5px;margin-bottom:10px}
+.card .ds{font-size:13px;color:var(--sub);line-height:1.6;min-height:42px}
+.card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.card .meta span{font-size:11px;color:var(--muted);border:1px solid var(--border);padding:3px 9px;border-radius:10px}
+.card .meta span.hl{color:var(--gold);border-color:rgba(201,166,107,.3)}
+footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--muted);font-size:12px;margin-top:20px}
+footer a{color:var(--gold)}
+@media(max-width:700px){.hero h1{font-size:28px}.stats{gap:24px}.nav-links a:not(.back){display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="nav-brand">李伟斌<span class="dot">.</span> <span style="color:var(--muted);font-weight:400;font-size:13px">/ 系统演示</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="../index.html">← 返回主页</a>
+    <a href="../index.html#projects">代表项目</a>
+    <a href="../index.html#contact" class="back">联系我</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="kicker">SYSTEM DEMO · 在线可交互演示</div>
+  <h1>供应链数字化<span>系统矩阵</span></h1>
+  <p class="oneline">从 <b>ERP / MES / WMS / TMS / QMS 五系统集成</b>，到数据中台与「衡鉴」AI 赋能——这是简历里那些系统<b>能点、能看、能操作</b>的在线演示版。</p>
+  <div class="stats">
+    <div class="s"><div class="n">12</div><div class="l">套系统</div></div>
+    <div class="s"><div class="n">5</div><div class="l">核心系统集成</div></div>
+    <div class="s"><div class="n">1264</div><div class="l">体系文件沉淀</div></div>
+    <div class="s"><div class="n">27</div><div class="l">AI 知识库条目</div></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="notice">
+    <b>关于演示：</b>以下为<b>前端演示版本</b>——界面、数据与交互逻辑与真实系统一致，为便于公网访问，数据采用模拟样例，后端服务未在公网部署。点击任意系统卡片进入操作界面。完整技术方案与项目背景见主页「代表项目」案例。
+  </div>
+  <div id="root"></div>
+</div>
+
+<footer><div class="wrap">
+  李伟斌 · 供应链产品经理 ｜ <a href="../index.html">个人主页</a> · <a href="https://github.com/liweibin00" target="_blank">GitHub</a>
+  <br>系统演示版 · 数据为模拟样例 · © 2026
+</div></footer>
+
+<script>
+const SYSTEMS = [
+  { group:'核心五系统 · 数据闭环', items:[
+    {id:'erp', name:'ERP 企业资源计划', en:'ENTERPRISE RESOURCE PLANNING', ic:'E', color:'#c9a66b', ds:'jshERP 架构，涵盖销售订单、采购入库、库存台账、财务对账，五系统的数据主干。', tags:['SpringBoot','Vue','MySQL']},
+    {id:'mes', name:'MES 生产执行', en:'MANUFACTURING EXECUTION', ic:'M', color:'#7fa8c9', ds:'工单派工、设备联网看板、产能排产、报工 OEE、首件/巡检、批次谱系追溯。', tags:['工单','OEE','排产']},
+    {id:'wms', name:'WMS 仓储管理', en:'WAREHOUSE MANAGEMENT', ic:'W', color:'#7cb97c', ds:'库位管理、收发货、盘点、批次与效期追踪，与 ERP/MES 实时库存联动。', tags:['库位','盘点','批次']},
+    {id:'tms', name:'TMS 运输管理', en:'TRANSPORTATION MANAGEMENT', ic:'T', color:'#c99a6b', ds:'运单调度、承运商管理、在途跟踪、运费结算，打通发运到交付的最后一环。', tags:['运单','调度','在途']},
+    {id:'qms', name:'QMS 质量管理', en:'QUALITY MANAGEMENT', ic:'Q', color:'#b98cc9', ds:'来料检验→异常→8D/CAPA 闭环→供应商质量画像，三标体系的质量落地。', tags:['来料检验','8D','CAPA']},
+  ]},
+  { group:'协同与平台', items:[
+    {id:'srm', name:'SRM 供应商协同', en:'SUPPLIER RELATIONSHIP', ic:'S', color:'#8ab4c9', ds:'供应商准入、寻源比价、合同、采购协同，AHP 分级与合格供应商管理。', tags:['微服务','准入','寻源']},
+    {id:'oa', name:'OA 协同办公', en:'OFFICE AUTOMATION', ic:'O', color:'#9aa7c9', ds:'流程审批、表单电子化、1264 份体系文件的线上流转与留痕。', tags:['Flowable','审批','表单']},
+    {id:'plm', name:'PLM 产品生命周期', en:'PRODUCT LIFECYCLE', ic:'P', color:'#c98a9a', ds:'BOM 管理、产品数据、变更管控，打通研发与生产的数据源头。', tags:['BOM','变更','主数据']},
+    {id:'wbs', name:'WBS 项目工作分解', en:'WORK BREAKDOWN', ic:'B', color:'#8ac9a0', ds:'项目分解、任务派工、进度跟踪，把数字化项目拆成可执行的里程碑。', tags:['项目','任务','里程碑']},
+  ]},
+  { group:'中台与智能', items:[
+    {id:'gateway', name:'中台数据枢纽', en:'DATA HUB / GATEWAY', ic:'G', color:'#c9a66b', hl:true, ds:'五系统集成的统一网关，系统注册、健康探测、数据汇聚，打破数据孤岛。', tags:['网关','Redis','数据闭环']},
+    {id:'bus', name:'事件总线 · 链路追踪', en:'EVENT BUS / TRACING', ic:'X', color:'#7fa8c9', ds:'Kafka 事件驱动，跨系统消息流转与全链路追踪，支撑实时数据同步。', tags:['Kafka','事件','追踪']},
+    {id:'dashboard', name:'衡鉴 AI 指标驾驶舱', en:'HENGJIAN · AI HUB', ic:'衡', color:'#d8b980', hl:true, ds:'五项核心指标 + 体系文件知识库问答，1264 份文件秒级检索，带来源引用。', tags:['RAG','AI问答','驾驶舱']},
+  ]},
+];
+let html='';
+SYSTEMS.forEach(g=>{
+  html+=`<div class="group-label">${g.group}</div><div class="grid">`;
+  g.items.forEach(s=>{
+    const hi=s.hl?' hl':'';
+    html+=`<div class="card" onclick="openSys('${s.id}')">
+      <div class="ic" style="background:${s.color}">${s.ic}</div>
+      <div class="nm">${s.name}</div><div class="en">${s.en}</div>
+      <div class="ds">${s.ds}</div>
+      <div class="meta">${s.tags.map((t,i)=>`<span class="${i===0?hi:''}">${t}</span>`).join('')}</div>
+    </div>`;
+  });
+  html+='</div>';
+});
+document.getElementById('root').innerHTML=html;
+function openSys(id){ location.href='app.html?sys='+id; }
+</script>
+</body>
+</html>
