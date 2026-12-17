@@ -60,8 +60,8 @@ footer a{color:var(--gold)}
   <h1>供应链数字化<span>系统矩阵</span></h1>
   <p class="oneline">从 <b>ERP / MES / WMS / TMS / QMS 五系统集成</b>，到数据中台与「衡鉴」AI 赋能——这是简历里那些系统<b>能点、能看、能操作</b>的在线演示版。</p>
   <div class="stats">
-    <div class="s"><div class="n">12</div><div class="l">套系统</div></div>
-    <div class="s"><div class="n">5</div><div class="l">核心系统集成</div></div>
+    <div class="s"><div class="n">13</div><div class="l">套系统</div></div>
+    <div class="s"><div class="n">8</div><div class="l">飞书底座集成系统</div></div>
     <div class="s"><div class="n">1264</div><div class="l">体系文件沉淀</div></div>
     <div class="s"><div class="n">27</div><div class="l">AI 知识库条目</div></div>
   </div>
@@ -81,6 +81,9 @@ footer a{color:var(--gold)}
 
 <script>
 const SYSTEMS = [
+  { group:'企业协作底座 · 飞书 OA', items:[
+    {id:'feishu', name:'飞书 OA 协同底座', en:'FEISHU-BASED OA · HUB', ic:'飞', color:'#3370ff', hl:true, ds:'以飞书为底座的 OA 壳：统一身份/组织/审批/消息，打通财务、人事、采购三大域，并集成 ERP/SRM/MES/WMS/QMS。', tags:['飞书开放平台','SSO','审批回调','集成壳']},
+  ]},
   { group:'核心五系统 · 数据闭环', items:[
     {id:'erp', name:'ERP 企业资源计划', en:'ENTERPRISE RESOURCE PLANNING', ic:'E', color:'#c9a66b', ds:'jshERP 架构，涵盖销售订单、采购入库、库存台账、财务对账，五系统的数据主干。', tags:['SpringBoot','Vue','MySQL']},
     {id:'mes', name:'MES 生产执行', en:'MANUFACTURING EXECUTION', ic:'M', color:'#7fa8c9', ds:'工单派工、设备联网看板、产能排产、报工 OEE、首件/巡检、批次谱系追溯。', tags:['工单','OEE','排产']},
@@ -115,7 +118,7 @@ SYSTEMS.forEach(g=>{
   html+='</div>';
 });
 document.getElementById('root').innerHTML=html;
-function openSys(id){ location.href='app.html?sys='+id; }
+function openSys(id){ location.href = id==='feishu' ? 'feishu.html' : 'app.html?sys='+id; }
 </script>
 </body>
 </html>

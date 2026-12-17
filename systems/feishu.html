@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="李伟斌 · 以飞书为企业协作底座的 OA 系统演示：打通财务、人事、采购，并集成 ERP/MES/WMS/QMS 等既有业务系统。">
+<title>飞书 OA 协同底座 · 系统演示 · 李伟斌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%233370ff'/><path d='M22 34h56l-6 8H38l-4 14h34l-6 8H22z' fill='white'/></svg>">
+<style>
+:root{--fs:#3370ff;--fs-d:#245bdb;--fs-soft:rgba(51,112,255,.08);--ink:#1f2329;--sub:#646a73;--muted:#8f959e;--line:#e5e6eb;--bg:#f5f6f7;--card:#fff;--green:#00a870;--orange:#ff8800;--purple:#7f3bf5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.topbar{height:56px;background:linear-gradient(135deg,#3370ff,#245bdb);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(51,112,255,.2)}
+.topbar .brand{font-size:16px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:.3px}
+.flogo{width:26px;height:26px;background:#fff;border-radius:7px;display:flex;align-items:center;justify-content:center;color:var(--fs);font-weight:900;font-size:15px}
+.topbar .brand small{font-weight:400;font-size:12px;opacity:.85;border-left:1px solid rgba(255,255,255,.35);padding-left:10px;margin-left:2px}
+.topbar .acts{display:flex;gap:14px;align-items:center;font-size:12.5px}
+.topbar .acts a{opacity:.92}.topbar .acts a:hover{opacity:1;text-decoration:underline}
+.topbar .avatar{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+.layout{display:flex;min-height:calc(100vh - 56px)}
+.sidebar{width:212px;background:#fff;border-right:1px solid var(--line);padding:16px 0;flex-shrink:0}
+.sidebar .grp{font-size:11px;color:var(--muted);padding:12px 22px 6px;letter-spacing:1px}
+.sidebar a{display:flex;align-items:center;gap:10px;padding:10px 22px;color:var(--sub);font-size:13px;cursor:pointer;border-left:3px solid transparent;transition:.15s}
+.sidebar a:hover{background:var(--fs-soft);color:var(--fs)}
+.sidebar a.active{background:var(--fs-soft);color:var(--fs);border-left-color:var(--fs);font-weight:600}
+.sidebar a .ico{width:18px;text-align:center;font-size:14px}
+.main{flex:1;padding:24px 30px;min-width:0;max-width:1180px}
+.page-head{margin-bottom:18px}
+.page-head .crumb{font-size:12px;color:var(--muted);margin-bottom:8px}.page-head .crumb a{color:var(--fs)}
+.page-head h2{font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px}
+.badge{font-size:11px;font-weight:500;color:var(--fs);background:var(--fs-soft);border:1px solid rgba(51,112,255,.2);padding:3px 10px;border-radius:11px}
+.page-head .sub{font-size:12.5px;color:var(--sub);margin-top:5px}
+.tip{background:#eef3ff;border:1px solid #d6e2ff;color:#2b5ad6;border-radius:10px;padding:11px 15px;font-size:12px;margin-bottom:18px}
+.tip b{color:#1e4bc7}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.stat .lb{font-size:12px;color:var(--sub)}
+.stat .vl{font-size:26px;font-weight:800;margin-top:5px;color:var(--fs)}
+.stat .dt{font-size:11px;color:var(--green);margin-top:4px}
+.stat.g .vl{color:var(--green)}.stat.o .vl{color:var(--orange)}.stat.p .vl{color:var(--purple)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+.panel h3{font-size:15px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.panel h3 small{font-size:11px;color:var(--muted);font-weight:400}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mod{border:1px solid var(--line);border-radius:12px;padding:18px;position:relative;overflow:hidden;transition:.2s;cursor:pointer;background:var(--card)}
+.mod:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(31,35,41,.08)}
+.mod .mh{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.mod .mico{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px}
+.mod .mt{font-size:15px;font-weight:700}.mod .men{font-size:10.5px;color:var(--muted);letter-spacing:.5px}
+.mod ul{list-style:none;font-size:12.5px;color:var(--sub)}
+.mod ul li{padding-left:14px;position:relative;margin-bottom:6px}
+.mod ul li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--fs)}
+.mod .mfoot{font-size:11px;color:var(--fs);margin-top:12px;border-top:1px dashed var(--line);padding-top:9px}
+/* 架构图 */
+.arch{display:flex;flex-direction:column;align-items:center;gap:14px}
+.arch .base{background:linear-gradient(135deg,#3370ff,#245bdb);color:#fff;border-radius:14px;padding:16px 26px;text-align:center;box-shadow:0 8px 22px rgba(51,112,255,.25);min-width:340px}
+.arch .base b{font-size:16px}.arch .base span{display:block;font-size:11.5px;opacity:.9;margin-top:4px}
+.arch .bus{width:70%;height:1px;background:linear-gradient(90deg,transparent,var(--fs),transparent);position:relative;margin-bottom:22px}
+.arch .bus::after{content:"统一身份 · 权限对齐 · 流程编排 · 消息回调";position:absolute;top:8px;left:0;right:0;text-align:center;font-size:11px;color:var(--fs)}
+.arch .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.arch .node{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:120px;text-align:center;font-size:12.5px}
+.arch .node b{display:block;font-size:13px;color:var(--ink);margin-bottom:3px}
+.arch .node span{font-size:11px;color:var(--muted)}
+.arch .node.core{border-color:rgba(51,112,255,.4);background:var(--fs-soft)}
+.arch .node.core b{color:var(--fs)}
+.arch .layer-lbl{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+/* 流程 */
+.flow{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.flow .step{background:#f7f8fa;border:1px solid var(--line);border-radius:10px;padding:11px 14px;flex:1;min-width:120px;font-size:12.5px}
+.flow .step b{display:block;color:var(--ink);margin-bottom:3px}
+.flow .step span{font-size:11px;color:var(--muted)}
+.flow .arw{display:flex;align-items:center;color:var(--fs);font-size:18px}
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;padding:10px 12px;background:#f7f8fa;color:var(--sub);font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f0f1f3;color:#333}
+tr:hover td{background:#fafbfc}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:10px}
+.tag.g{background:#e8f8f2;color:#00875a}.tag.b{background:#eef3ff;color:var(--fs)}.tag.o{background:#fff4e5;color:#c26a00}.tag.gray{background:#f0f1f3;color:#6b7280}
+.note{font-size:11.5px;color:var(--muted);margin-top:10px}
+footer{border-top:1px solid var(--line);padding:22px;text-align:center;color:var(--muted);font-size:12px}
+footer a{color:var(--fs)}
+@media(max-width:860px){.cards3{grid-template-columns:1fr}.sidebar{width:64px}.sidebar a span:not(.ico),.sidebar .grp{display:none}.sidebar a{justify-content:center;padding:12px 0}.main{padding:18px}.arch .base{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand"><span class="flogo">飞</span> 飞书 OA 协同底座 <small>Feishu-based OA · 系统集成壳</small></div>
+  <div class="acts">
+    <a href="index.html">系统总览</a>
+    <a href="../index.html">个人主页</a>
+    <span class="avatar">李</span>
+  </div>
+</div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="main" id="main"></main>
+</div>
+
+<script>
+/* ============ 视图数据（壳 · 模拟样例） ============ */
+const V = {
+  workbench:{
+    title:'飞书工作台', en:'WORKBENCH · 统一入口', ico:'▦',
+    sub:'以飞书为企业协作底座：统一身份与组织架构，向上承载审批入口，向下打通财务 / 人事 / 采购及既有业务系统。',
+    stats:[
+      {lb:'接入应用',vl:'13',dt:'个已上线',c:''},
+      {lb:'组织成员',vl:'1,280',dt:'人 · 多基地',c:'g'},
+      {lb:'今日待办',vl:'36',dt:'条审批',c:'o'},
+      {lb:'集成系统',vl:'8',dt:'套已对接',c:'p'},
+    ],
+    panels:[
+      {t:'三大业务底座对接',s:'点击模块查看对接细节',type:'mods'},
+      {t:'飞书 × 业务系统集成架构',s:'底座—总线—系统的三层对接',type:'arch'},
+      {t:'今日审批动态',s:'飞书发起 · 多系统联动',type:'table',table:{
+        cols:['审批事项','发起方','流转路径','目标系统','状态'],
+        rows:[
+          ['采购申请 · 端子模具','生产部','飞书审批 → 采购','SRM / ERP','<span class="tag b">审批中</span>'],
+          ['费用报销 · 差旅','销售部','飞书审批 → 财务','财务系统 / ERP','<span class="tag o">待审批</span>'],
+          ['入职开通 · 新员工','人事部','飞书审批 → 人事','人事系统 / 飞书组织架构','<span class="tag g">已通过</span>'],
+          ['供应商准入 · 厦门XX','采购部','飞书审批 → 采购','SRM','<span class="tag b">审批中</span>'],
+          ['体系文件变更 · DCN','质量部','飞书审批 → 文件','QMS / 文档库','<span class="tag g">已通过</span>'],
+        ]}}
+    ]
+  },
+  finance:{
+    title:'财务对接', en:'FINANCE INTEGRATION', ico:'¥',
+    sub:'飞书作为报销 / 预算 / 付款的发起与审批入口，审批通过后回写财务系统并同步 ERP 总账，形成「申请—审批—记账—对账」闭环。',
+    stats:[
+      {lb:'本月报销单',vl:'218',dt:'笔',c:''},
+      {lb:'待审批金额',vl:'46.8',dt:'万元',c:'o'},
+      {lb:'预算执行率',vl:'87',dt:'%',c:'g'},
+      {lb:'对账差异',vl:'0',dt:'笔·已消平',c:'p'},
+    ],
+    panels:[
+      {t:'报销 / 付款对接流程',s:'飞书审批驱动',type:'flow',steps:[
+        ['飞书发起','员工填单·预算校验'],['部门审批','飞书审批流'],['财务复核','费用归集·票据核验'],['系统记账','回写财务系统'],['ERP 总账','凭证同步·对账']]},
+      {t:'近期报销 / 付款流水',type:'table',table:{
+        cols:['单号','事由','申请人','金额','状态'],
+        rows:[
+          ['BX-2612-0188','客户审厂差旅','销售部','￥3,240','<span class="tag o">待审批</span>'],
+          ['BX-2612-0176','MES 设备备件','生技部','￥12,600','<span class="tag b">审批中</span>'],
+          ['FK-2612-0042','供应商货款','采购部','￥86,000','<span class="tag g">已付款</span>'],
+          ['BX-2612-0155','体系认证年费','管理部','￥18,800','<span class="tag g">已通过</span>'],
+        ]}}
+    ]
+  },
+  hr:{
+    title:'人事对接', en:'HR INTEGRATION', ico:'人',
+    sub:'飞书组织架构作为人事主数据源：入转调离、考勤假期、审批权限统一在飞书维护，变更实时同步人事系统与各业务系统权限。',
+    stats:[
+      {lb:'在册员工',vl:'1,280',dt:'人',c:''},
+      {lb:'本月入职',vl:'24',dt:'人',c:'g'},
+      {lb:'待办人事流程',vl:'9',dt:'条',c:'o'},
+      {lb:'权限同步率',vl:'100',dt:'%',c:'p'},
+    ],
+    panels:[
+      {t:'入职 → 开户 → 授权对接流程',s:'一次录入·多处同步',type:'flow',steps:[
+        ['入职审批','飞书发起'],['组织架构建档','飞书通讯录'],['人事系统同步','员工主数据'],['账号权限开通','ERP/MES/WMS 等'],['考勤启用','飞书考勤']]},
+      {t:'近期人事流程',type:'table',table:{
+        cols:['流程','对象','发起','同步目标','状态'],
+        rows:[
+          ['入职开通','新员工 ×6','人事部','人事系统 + 业务系统权限','<span class="tag g">已完成</span>'],
+          ['岗位调整','生技部 ×2','用人部门','人事系统 + 审批权限','<span class="tag b">同步中</span>'],
+          ['离职交接','质量部 ×1','人事部','账号回收 + 权限关闭','<span class="tag o">待处理</span>'],
+          ['假期申请','研发部 ×3','员工','飞书考勤 + 人事系统','<span class="tag g">已通过</span>'],
+        ]}}
+    ]
+  },
+  purchase:{
+    title:'采购对接', en:'PURCHASE INTEGRATION', ico:'采',
+    sub:'采购申请在飞书发起与审批，审批通过后推送 SRM 寻源比价与ERP 采购订单，到货入库后由财务模块触发付款，全程状态回传飞书。',
+    stats:[
+      {lb:'在途采购单',vl:'42',dt:'笔',c:''},
+      {lb:'待审批申请',vl:'12',dt:'笔',c:'o'},
+      {lb:'本月采购额',vl:'386',dt:'万元',c:'g'},
+      {lb:'按期交付率',vl:'97',dt:'%',c:'p'},
+    ],
+    panels:[
+      {t:'请购 → 寻源 → 入库 → 付款对接流程',s:'飞书贯穿审批与消息',type:'flow',steps:[
+        ['飞书请购','需求·预算申请'],['采购审批','飞书审批流'],['SRM 寻源','比价·供应商'],['ERP 订单','采购单下发'],['WMS 入库','到货质检'],['财务付款','对账付款']]},
+      {t:'近期采购申请',type:'table',table:{
+        cols:['申请单','物料','需求部门','金额','状态'],
+        rows:[
+          ['CG-2612-0312','端子模具','生技部','￥86,000','<span class="tag b">SRM 寻源中</span>'],
+          ['CG-2612-0308','线材批次','生产部','￥52,400','<span class="tag o">待审批</span>'],
+          ['CG-2612-0299','Pack 组件','采购部','￥115,600','<span class="tag g">已入库</span>'],
+          ['CG-2612-0287','包装耗材','仓储部','￥9,800','<span class="tag g">已付款</span>'],
+        ]}}
+    ]
+  },
+  integration:{
+    title:'集成管理', en:'SYSTEM INTEGRATION', ico:'⌘',
+    sub:'通过飞书开放平台 / 企业自建应用，以统一身份认证（SSO）与权限对齐为底座，用流程编排与消息回调连接既有业务系统，避免重复建设与数据孤岛。',
+    stats:[
+      {lb:'已接入系统',vl:'8',dt:'套',c:''},
+      {lb:'在线接口',vl:'26',dt:'个',c:'g'},
+      {lb:'今日调用',vl:'18.6',dt:'万次',c:'p'},
+      {lb:'平均响应',vl:'128',dt:'ms',c:'o'},
+    ],
+    panels:[
+      {t:'集成架构：飞书底座 → 业务系统',s:'身份 · 权限 · 流程 · 消息四层打通',type:'arch'},
+      {t:'系统对接清单',type:'table',table:{
+        cols:['系统','对接方式','同步内容','状态'],
+        rows:[
+          ['财务系统','飞书审批回调 + API','报销 / 付款 / 凭证','<span class="tag g">● 已对接</span>'],
+          ['人事系统','组织架构主数据同步','入转调离 / 考勤 / 权限','<span class="tag g">● 已对接</span>'],
+          ['SRM 供应商协同','飞书审批 + 消息通知','请购 / 寻源 / 准入','<span class="tag g">● 已对接</span>'],
+          ['ERP (K3)','SSO + 单据 API','采购单 / 总账 / 对账','<span class="tag g">● 已对接</span>'],
+          ['MES / WMS','消息回调','入库 / 生产状态回传','<span class="tag b">● 对接中</span>'],
+          ['QMS','审批流 + 文档','8D / 文件变更 DCN','<span class="tag b">● 对接中</span>'],
+        ]}},
+      {t:'对接要点（壳）',s:'',type:'note',note:'演示壳说明：以飞书统一身份与组织架构为底座，审批流作为业务触发器，消息回调承载状态回传；财务 / 人事 / 采购为首批打通的三大域，ERP/MES/WMS/QMS 为既有系统集成。数据为模拟样例。'}
+    ]
+  }
+};
+const ORDER=['workbench','finance','hr','purchase','integration'];
+let cur='workbench';
+const _v=new URLSearchParams(location.search).get('v');
+if(_v && V[_v]) cur=_v;
+
+const MODS=[
+  {n:'财务对接',en:'FINANCE',ico:'¥',color:'#3370ff',li:['报销 / 付款飞书发起','预算校验与审批','回写财务系统 + ERP 总账','月度对账自动消差'],foot:'审批驱动 · 账务闭环'},
+  {n:'人事对接',en:'HUMAN RESOURCES',ico:'人',color:'#00a870',li:['组织架构主数据源','入转调离同步','考勤假期统一','权限随岗位自动开通/回收'],foot:'一次录入 · 多处同步'},
+  {n:'采购对接',en:'PURCHASE',ico:'采',color:'#ff8800',li:['请购审批飞书发起','SRM 寻源比价','ERP 订单 + WMS 入库','付款状态回传飞书'],foot:'全程可视 · 状态回传'},
+];
+function archHtml(){
+  return `<div class="arch">
+    <div class="base"><b>飞书 · 企业协作底座</b><span>统一身份（SSO） · 组织架构 · 权限中心 · 审批中心 · 消息中心 · 应用中心</span></div>
+    <div class="bus"></div>
+    <div class="layer-lbl">首批打通的三大业务域</div>
+    <div class="row">
+      <div class="node core"><b>财务</b><span>报销·预算·对账</span></div>
+      <div class="node core"><b>人事</b><span>组织·考勤·权限</span></div>
+      <div class="node core"><b>采购</b><span>请购·寻源·付款</span></div>
+    </div>
+    <div class="layer-lbl" style="margin-top:6px">既有业务系统集成</div>
+    <div class="row">
+      <div class="node"><b>ERP (K3)</b><span>订单·总账</span></div>
+      <div class="node"><b>SRM</b><span>寻源·准入</span></div>
+      <div class="node"><b>MES</b><span>生产·报工</span></div>
+      <div class="node"><b>WMS</b><span>库存·入库</span></div>
+      <div class="node"><b>QMS</b><span>8D·文件</span></div>
+    </div>
+  </div>`;
+}
+function modsHtml(){
+  return `<div class="cards3">${MODS.map(m=>`<div class="mod">
+    <div class="mh"><div class="mico" style="background:${m.color}">${m.ico}</div><div><div class="mt">${m.n}</div><div class="men">${m.en}</div></div></div>
+    <ul>${m.li.map(x=>`<li>${x}</li>`).join('')}</ul>
+    <div class="mfoot">${m.foot} →</div>
+  </div>`).join('')}</div>`;
+}
+function tableHtml(t){
+  return `<div style="overflow-x:auto"><table><thead><tr>${t.cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+function panelHtml(p){
+  let inner='';
+  if(p.type==='mods') inner=modsHtml();
+  else if(p.type==='arch') inner=archHtml();
+  else if(p.type==='flow') inner=`<div class="flow">${p.steps.map((s,i)=>`${i>0?'<span class="arw">→</span>':''}<div class="step"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div>`;
+  else if(p.type==='table') inner=tableHtml(p.table);
+  else if(p.type==='note') inner=`<div class="note" style="font-size:12.5px;line-height:1.8">${p.note}</div>`;
+  return `<div class="panel"><h3>${p.t}${p.s?`<small>${p.s}</small>`:''}</h3>${inner}</div>`;
+}
+function renderSidebar(){
+  document.getElementById('sidebar').innerHTML=
+    '<div class="grp">飞书 OA · 模块</div>'+
+    ORDER.map(k=>`<a data-k="${k}" class="${k===cur?'active':''}" onclick="go('${k}')"><span class="ico">${V[k].ico}</span><span>${V[k].title}</span></a>`).join('')+
+    '<div class="grp">演示</div>'+
+    '<a onclick="alert(\'前端演示壳：界面、对接关系与流转逻辑与规划一致，数据为模拟样例，后端未在公网部署。\')"><span class="ico">ⓘ</span><span>关于本演示</span></a>';
+}
+function render(){
+  const v=V[cur];
+  document.title=v.title+' · 飞书 OA · 李伟斌';
+  document.getElementById('main').innerHTML=
+    `<div class="page-head"><div class="crumb"><a href="index.html">系统总览</a> / 飞书 OA 协同底座 / ${v.title}</div>
+      <h2>${v.title}<span class="badge">演示壳 DEMO</span></h2>
+      <div class="sub">${v.en} · ${v.sub}</div></div>
+     <div class="tip">📌 <b>飞书 OA 协同底座（壳）</b>：以飞书为企业协作底座，打通财务 / 人事 / 采购三大业务域，并集成 ERP / SRM / MES / WMS / QMS 等既有系统。当前为前端演示壳，数据为模拟样例。</div>
+     <div class="stats">${v.stats.map(s=>`<div class="stat ${s.c}"><div class="lb">${s.lb}</div><div class="vl">${s.vl}</div><div class="dt">▲ ${s.dt}</div></div>`).join('')}</div>
+     ${v.panels.map(panelHtml).join('')}`;
+  renderSidebar();
+}
+function go(k){cur=k;history.replaceState(null,'','?v='+k);render();window.scrollTo({top:0,behavior:'smooth'})}
+render();
+</script>
+</body>
+</html>
