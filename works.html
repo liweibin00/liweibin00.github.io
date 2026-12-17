@@ -52,6 +52,12 @@ section{padding:52px 0}
 .btn svg{width:14px;height:14px;fill:currentColor}
 .work-body{border-top:1px solid var(--border);padding:24px 26px}
 .work-body h4{color:var(--gold);font-size:13px;letter-spacing:.5px;margin-bottom:14px}
+.proj-sec{margin-bottom:18px}
+.proj-sec p{color:var(--sub);font-size:13.5px;line-height:1.85}
+.proj-sec ol{margin:0;padding-left:20px;list-style:decimal}
+.proj-sec ol li{color:var(--sub);font-size:13.5px;line-height:1.85;margin-bottom:7px;padding-left:4px}
+.proj-sec ol li::marker{color:var(--gold);font-weight:700}
+.proj-sec ol li b{color:var(--text)}
 .mod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .mod{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px}
 .mod .mi{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:800;margin-bottom:8px}
@@ -82,11 +88,11 @@ footer a{color:var(--gold)}
 <header><div class="wrap">
   <div class="hero-tag">PERSONAL PROJECTS · 个人项目作品集</div>
   <h1>个人项目<span>作品集</span></h1>
-  <p class="oneline">工作之外，用 <b>飞书低代码 / 多维表格</b>独立搭建的业务系统作品——从需求梳理、数据建模到看板与流程落地，<b>可在线访问、可实际操作</b>。这里按作品类型归类，持续更新。</p>
+  <p class="oneline">工作之外，用 <b>飞书妙搭 / 多维表格（含 AI 能力）</b>搭建并已上线的业务系统——从需求梳理、数据建模到看板与流程落地，<b>真实在线、可实际操作</b>。这里按项目归类，持续更新。</p>
   <div class="meta-bar">
-    <div class="m"><div class="n">低代码</div><div class="l">作品类型 · 飞书搭建</div></div>
-    <div class="m"><div class="n">可在线</div><div class="l">附真实访问链接</div></div>
-    <div class="m"><div class="n">从 0 到 1</div><div class="l">独立设计交付</div></div>
+    <div class="m"><div class="n">飞书搭建</div><div class="l">妙搭 / 多维表格 / AI</div></div>
+    <div class="m"><div class="n">已上线</div><div class="l">附真实访问链接</div></div>
+    <div class="m"><div class="n">开发负责人</div><div class="l">主导设计到交付</div></div>
   </div>
 </div></header>
 
@@ -97,13 +103,13 @@ footer a{color:var(--gold)}
     <div class="work-top">
       <div class="shot"><img src="assets/feishu-fleet-rental.png" alt="车辆租赁系统看板截图"></div>
       <div class="work-main">
-        <span class="wbadge">个人作品 · 可在线访问</span>
+        <span class="wbadge">已上线项目 · 开发负责人</span>
         <h3>车辆租赁系统</h3>
-        <div class="en">FLEET RENTAL MANAGEMENT · 车队全链路管理平台</div>
-        <p class="desc">基于<b>飞书低代码 / 多维表格</b>独立搭建的车队租赁管理平台，覆盖<b>看板、车辆、订单、客户</b>四大模块。看板实时呈现近 7 天下单趋势、车辆状态分布（可租 / 已租 / 维修中）、订单状态分布（待取车 / 租赁中 / 已完成 / 已取消）与近期订单明细，把租赁业务的<b>车—单—客</b>数据串成可看、可管的闭环。</p>
+        <div class="en">FLEET RENTAL MANAGEMENT SYSTEM · 车队租赁全链路管理平台</div>
+        <p class="desc">基于<b>飞书妙搭 / 多维表格</b>搭建并已上线的车队租赁管理系统。以开发负责人身份主导从方案设计、数据建模到看板与流程落地，覆盖<b>看板、车辆、订单、客户</b>四大模块，把租赁业务的<b>车—单—客</b>数据串成可看、可管的闭环。</p>
         <div class="tags">
-          <span class="tag">飞书多维表格</span><span class="tag">低代码搭建</span><span class="tag">数据看板</span>
-          <span class="tag b">租赁业务闭环</span><span class="tag g">个人作品</span>
+          <span class="tag">飞书妙搭</span><span class="tag">多维表格 / AI</span><span class="tag">数据看板</span>
+          <span class="tag b">租赁业务闭环</span><span class="tag g">已上线</span>
         </div>
         <div class="btn-row">
           <a href="https://4mrmsck8hz397.feishuapp.com/app/app_17m5en5yubp" target="_blank" rel="noopener" class="btn primary">
@@ -117,7 +123,19 @@ footer a{color:var(--gold)}
     </div>
 
     <div class="work-body" id="design">
-      <h4>功能模块</h4>
+      <div class="proj-sec"><h4>项目背景</h4>
+        <p>面向车队 / 车辆租赁业务的日常管理痛点：车辆分散、状态靠人工登记不透明，租赁订单与客户信息割裂、易漏记错记，管理者缺少实时看板掌握车辆利用率与订单进展。项目目标是用低代码方式快速搭建一套轻量、可落地的租赁管理系统，把车辆档案、租赁订单、客户信息统一在线管理，并通过数据看板实时呈现车辆状态、订单状态与近期下单趋势，让<b>车—单—客</b>全流程可追踪、可核对。</p>
+      </div>
+      <div class="proj-sec"><h4>核心职责（开发负责人）</h4>
+        <ol>
+          <li>负责系统整体方案设计与技术选型，基于<b>飞书妙搭 / 多维表格</b>确定架构、数据模型与权限方案，作为开发负责人对交付结果负责。</li>
+          <li>定义车辆、订单、客户三大业务对象及状态流转：车辆（可租 / 已租 / 维修中）、订单（待取车 / 租赁中 / 已完成 / 已取消），统一状态口径。</li>
+          <li>主导看板、车辆管理、订单管理、客户管理四大模块的搭建与配置，实现近 7 天下单趋势、车辆 / 订单状态分布与近期订单明细的实时呈现。</li>
+          <li>负责业务流程与表单配置，打通"下单—租期—状态流转—金额—客户关联"的租赁闭环，实现车 / 单 / 客数据联动。</li>
+          <li>负责系统测试、上线与迭代优化，确保业务可用、数据可信，并基于使用反馈持续完善。</li>
+        </ol>
+      </div>
+      <h4>系统模块</h4>
       <div class="mod-grid">
         <div class="mod"><div class="mi">看</div><div class="mn">数据看板</div>
           <ul><li>近 7 天下单趋势</li><li>车辆状态分布</li><li>订单状态分布</li><li>近期订单明细</li></ul>
@@ -136,7 +154,7 @@ footer a{color:var(--gold)}
     </div>
   </div>
 
-  <div class="tip"><b>说明：</b>本作品为个人独立搭建的演示型作品，业务数据为模拟样例；系统真实在线运行，点击上方按钮可打开访问。更多作品持续更新中。</div>
+  <div class="tip"><b>项目状态：</b>已上线运行。在线地址：<a href="https://4mrmsck8hz397.feishuapp.com/app/app_17m5en5yubp" target="_blank" rel="noopener" style="color:var(--gold)">https://4mrmsck8hz397.feishuapp.com/app/app_17m5en5yubp</a>（点击可打开，飞书内访问体验最佳）。更多项目持续更新中。</div>
 </div></section>
 
 <footer><div class="wrap">
