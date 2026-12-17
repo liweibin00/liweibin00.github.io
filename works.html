@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="李伟斌 · 个人项目作品集 — 用飞书低代码 / 多维表格独立搭建的业务系统作品，可在线访问。">
+<title>个人项目作品集 · 李伟斌</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230d0d0d'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23c9a66b' font-family='sans-serif'>李</text></svg>">
+<style>
+:root{--bg:#0d0d0d;--bg2:#141414;--card:#1a1a1a;--card-h:#202020;--border:#2a2a2a;--border-h:#3a3a3a;--text:#f2f2f2;--sub:#8a8a8a;--muted:#6f6f6f;--gold:#c9a66b;--gold-h:#d8b980;--gold-soft:rgba(201,166,107,.10);--green:#7cb97c;--blue:#7fa8c9;--radius:16px;--maxw:980px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"PingFang SC","Microsoft YaHei",-apple-system,sans-serif;line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;background:rgba(13,13,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-brand{font-weight:700;letter-spacing:.5px}.nav-brand .dot{color:var(--gold)}
+.nav-links{display:flex;gap:18px;align-items:center}.nav-links a{color:var(--sub);font-size:13px;transition:color .2s}.nav-links a:hover{color:var(--gold)}
+.nav-links .back{color:var(--gold);border:1px solid var(--border-h);padding:6px 14px;border-radius:8px}
+header{padding:64px 0 44px;text-align:center;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+header::before{content:"";position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:520px;height:320px;background:radial-gradient(ellipse,var(--gold-glow,rgba(201,166,107,.14)) 0%,transparent 68%);pointer-events:none}
+.hero-tag{color:var(--gold);letter-spacing:3px;font-size:12px;margin-bottom:16px}
+header h1{font-size:38px;font-weight:800;letter-spacing:-.5px}
+header h1 span{color:var(--gold)}
+.oneline{color:var(--sub);max-width:680px;margin:18px auto 0;font-size:15px}
+.oneline b{color:var(--text)}
+.meta-bar{display:flex;justify-content:center;gap:36px;margin-top:28px;flex-wrap:wrap}
+.meta-bar .m .n{font-size:24px;font-weight:800;color:var(--gold)}.meta-bar .m .l{font-size:11.5px;color:var(--muted);margin-top:2px}
+section{padding:52px 0}
+.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.sec-head h2{font-size:22px;font-weight:700}.sec-head .en{color:var(--muted);font-size:12px;letter-spacing:1px}.sec-head .line{flex:1;height:1px;background:var(--border)}
+.work{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:.25s}
+.work:hover{border-color:var(--border-h);background:var(--card-h)}
+.work-top{display:flex;gap:28px;padding:26px;align-items:center}
+.shot{width:300px;flex-shrink:0;border-radius:10px;overflow:hidden;border:1px solid var(--border);background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.work-main{flex:1;min-width:0}
+.wbadge{display:inline-block;font-size:11px;color:var(--gold);border:1px solid rgba(201,166,107,.35);padding:3px 10px;border-radius:11px;margin-bottom:12px}
+.work-main h3{font-size:22px;font-weight:800;margin-bottom:4px}
+.work-main .en{font-size:11.5px;color:var(--muted);letter-spacing:.5px;margin-bottom:14px}
+.work-main .desc{color:var(--sub);font-size:14px;line-height:1.8;margin-bottom:14px}
+.work-main .desc b{color:var(--text);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.tag{background:var(--gold-soft);color:var(--gold);border:1px solid rgba(201,166,107,.18);padding:4px 11px;border-radius:12px;font-size:11.5px}
+.tag.b{background:rgba(127,168,201,.08);color:var(--blue);border-color:rgba(127,168,201,.18)}
+.tag.g{background:rgba(124,185,124,.08);color:var(--green);border-color:rgba(124,185,124,.18)}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:22px;font-size:13px;font-weight:600;border:1px solid var(--border-h);color:var(--text);background:var(--bg2);transition:.2s}
+.btn:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+.btn.primary{background:linear-gradient(135deg,#3370ff,#245bdb);color:#fff;border-color:transparent}
+.btn.primary:hover{background:linear-gradient(135deg,#4a80ff,#3370ff);color:#fff}
+.btn svg{width:14px;height:14px;fill:currentColor}
+.work-body{border-top:1px solid var(--border);padding:24px 26px}
+.work-body h4{color:var(--gold);font-size:13px;letter-spacing:.5px;margin-bottom:14px}
+.mod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.mod{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:14px}
+.mod .mi{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:var(--gold-soft);color:var(--gold);font-size:12px;font-weight:800;margin-bottom:8px}
+.mod .mn{font-size:13.5px;font-weight:700;margin-bottom:6px}
+.mod ul{list-style:none}.mod li{font-size:11.5px;color:var(--sub);padding-left:12px;position:relative;margin-bottom:4px}
+.mod li::before{content:"·";position:absolute;left:2px;color:var(--gold)}
+.note{margin-top:18px;font-size:12px;color:var(--muted);border-left:2px solid var(--border-h);padding-left:12px}
+.note b{color:var(--sub)}
+.tip{margin-top:16px;background:var(--gold-soft);border:1px solid rgba(201,166,107,.22);border-radius:10px;padding:12px 16px;color:var(--sub);font-size:12.5px;line-height:1.7}
+.tip b{color:var(--gold-h)}
+footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--muted);font-size:12px}
+footer a{color:var(--gold)}
+@media(max-width:760px){header h1{font-size:29px}.work-top{flex-direction:column;align-items:stretch}.shot{width:100%}.mod-grid{grid-template-columns:repeat(2,1fr)}.nav-links a:not(.back){display:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <div class="nav-brand">李伟斌<span class="dot">.</span> <span style="color:var(--muted);font-weight:400;font-size:13px">/ 个人作品集</span></div>
+  <div class="nav-links" id="navLinks">
+    <a href="index.html">← 返回主页</a>
+    <a href="index.html#projects">工作项目</a>
+    <a href="systems/index.html">系统演示</a>
+    <a href="index.html#contact" class="back">联系我</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <div class="hero-tag">PERSONAL PROJECTS · 个人项目作品集</div>
+  <h1>个人项目<span>作品集</span></h1>
+  <p class="oneline">工作之外，用 <b>飞书低代码 / 多维表格</b>独立搭建的业务系统作品——从需求梳理、数据建模到看板与流程落地，<b>可在线访问、可实际操作</b>。这里按作品类型归类，持续更新。</p>
+  <div class="meta-bar">
+    <div class="m"><div class="n">低代码</div><div class="l">作品类型 · 飞书搭建</div></div>
+    <div class="m"><div class="n">可在线</div><div class="l">附真实访问链接</div></div>
+    <div class="m"><div class="n">从 0 到 1</div><div class="l">独立设计交付</div></div>
+  </div>
+</div></header>
+
+<section><div class="wrap">
+  <div class="sec-head"><h2>低代码 / 无代码作品</h2><span class="en">LOW-CODE WORKS</span><span class="line"></span></div>
+
+  <div class="work">
+    <div class="work-top">
+      <div class="shot"><img src="assets/feishu-fleet-rental.png" alt="车辆租赁系统看板截图"></div>
+      <div class="work-main">
+        <span class="wbadge">个人作品 · 可在线访问</span>
+        <h3>车辆租赁系统</h3>
+        <div class="en">FLEET RENTAL MANAGEMENT · 车队全链路管理平台</div>
+        <p class="desc">基于<b>飞书低代码 / 多维表格</b>独立搭建的车队租赁管理平台，覆盖<b>看板、车辆、订单、客户</b>四大模块。看板实时呈现近 7 天下单趋势、车辆状态分布（可租 / 已租 / 维修中）、订单状态分布（待取车 / 租赁中 / 已完成 / 已取消）与近期订单明细，把租赁业务的<b>车—单—客</b>数据串成可看、可管的闭环。</p>
+        <div class="tags">
+          <span class="tag">飞书多维表格</span><span class="tag">低代码搭建</span><span class="tag">数据看板</span>
+          <span class="tag b">租赁业务闭环</span><span class="tag g">个人作品</span>
+        </div>
+        <div class="btn-row">
+          <a href="https://4mrmsck8hz397.feishuapp.com/app/app_17m5en5yubp" target="_blank" rel="noopener" class="btn primary">
+            在线体验系统
+            <svg viewBox="0 0 24 24"><path d="M12 4l-1.4 1.4L16.2 11H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg>
+          </a>
+          <a href="#design" class="btn" onclick="document.getElementById('design').scrollIntoView({behavior:'smooth'})">查看功能模块</a>
+        </div>
+        <div class="tip"><b>访问说明：</b>系统托管在飞书应用平台，需在浏览器中打开（飞书内打开体验最佳）；如需登录，用飞书账号登录后即可查看公开看板。</div>
+      </div>
+    </div>
+
+    <div class="work-body" id="design">
+      <h4>功能模块</h4>
+      <div class="mod-grid">
+        <div class="mod"><div class="mi">看</div><div class="mn">数据看板</div>
+          <ul><li>近 7 天下单趋势</li><li>车辆状态分布</li><li>订单状态分布</li><li>近期订单明细</li></ul>
+        </div>
+        <div class="mod"><div class="mi">车</div><div class="mn">车辆管理</div>
+          <ul><li>车辆档案管理</li><li>可租 / 已租 / 维修中</li><li>状态实时看板</li></ul>
+        </div>
+        <div class="mod"><div class="mi">单</div><div class="mn">订单管理</div>
+          <ul><li>订单全流程状态</li><li>金额与租期记录</li><li>近期订单明细</li></ul>
+        </div>
+        <div class="mod"><div class="mi">客</div><div class="mn">客户管理</div>
+          <ul><li>客户档案</li><li>租赁关联查询</li><li>下单客户沉淀</li></ul>
+        </div>
+      </div>
+      <p class="note"><b>设计取向：</b>低代码的价值不在"搭得快"，而在<b>把业务对象（车 / 单 / 客）和状态机定义清楚</b>——车辆状态、订单状态机的口径统一后，看板数字才可信、业务才用得起来。这和工作里"先定口径、再看板、再迭代"的做法一脉相承。</p>
+    </div>
+  </div>
+
+  <div class="tip"><b>说明：</b>本作品为个人独立搭建的演示型作品，业务数据为模拟样例；系统真实在线运行，点击上方按钮可打开访问。更多作品持续更新中。</div>
+</div></section>
+
+<footer><div class="wrap">
+  李伟斌 · ITBP（IT 业务伙伴）/ 数字化项目经理 ｜ <a href="index.html">个人主页</a> · <a href="https://github.com/liweibin00" target="_blank">GitHub</a>
+  <br>个人项目作品集 · © 2026
+</div></footer>
+
+<script>
+document.getElementById('menuBtn')&&document.getElementById('menuBtn').addEventListener('click',function(){
+  document.getElementById('navLinks').classList.toggle('show');
+});
+</script>
+</body>
+</html>
